@@ -3,8 +3,8 @@ import numpy as np, wave, subprocess, os, sys
 SR=44100
 OUT=os.path.join(os.path.dirname(__file__),"..","tuam","assets","audio")
 VOD=os.path.join(os.path.dirname(__file__),"..","tuam","assets","vo")
-TOTAL=55.6
-VO_STARTS=[0.4,5.3,14.6,23.0,35.9,42.4]
+TOTAL=53.2
+VO_STARTS=[0.4,5.3,14.6,23.0,35.9,40.0]
 rng=np.random.default_rng(7)   # fixed seed -> reproducible
 
 def t_(d): return np.arange(int(d*SR))/SR
@@ -49,8 +49,9 @@ def swish(d=0.28): return whoosh(d,900,5000)*0.7
 SFX=[(0.30,'whoosh'),(0.55,'pop'),(2.85,'pop'),(5.00,'whoosh'),(7.10,'pop'),(10.10,'pop'),(12.90,'whoosh'),
  (15.20,'pop'),(18.55,'impact'),(21.90,'whoosh'),(23.10,'impact'),(24.00,'pop'),(26.90,'whoosh'),
  (27.95,'swish'),(28.95,'swish'),(29.95,'swish'),(30.95,'swish'),(31.30,'whoosh'),(31.55,'tick'),(32.85,'tick'),(34.15,'tick'),
- (35.50,'whoosh'),(36.70,'impact'),(36.95,'ding'),(37.80,'pop'),(42.00,'whoosh'),(42.56,'pop'),(43.16,'pop'),
- (46.40,'pop'),(47.10,'swish'),(47.85,'ding')]
+ (35.50,'whoosh'),(36.00,'pop'),(37.30,'pop'),
+ (39.60,'whoosh'),(40.16,'pop'),(40.76,'pop'),
+ (44.00,'pop'),(44.70,'swish'),(45.45,'ding')]
 sfx=np.zeros(int(TOTAL*SR))
 for t0,k in SFX:
     s={'whoosh':whoosh(),'pop':pop(),'tick':tick(),'ding':ding(),'impact':impact(),'swish':swish()}[k]

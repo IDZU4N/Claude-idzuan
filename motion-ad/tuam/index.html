@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ms" data-resolution="portrait">
+<html lang="ms" data-resolution="landscape">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=1080, height=1920" />
+<meta name="viewport" content="width=1920, height=1080" />
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <style>
   :root{
@@ -11,19 +11,18 @@
     --font:'Inter',sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper);font-family:var(--font)}
-  #root{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;
-        background:linear-gradient(180deg,#f7faff 0%,#e3edff 100%)}
-  .scene{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--paper);font-family:var(--font)}
+  #root{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;
+        background:linear-gradient(115deg,#f7faff 0%,#e3edff 100%)}
+  .scene{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden}
   .abs{position:absolute}
-  .center{left:0;width:1080px;text-align:center}
-  .t{position:absolute;left:120px;width:840px;text-align:center;font-weight:900;letter-spacing:-0.02em;line-height:1.04;color:var(--navy)}
+  .t{position:absolute;left:90px;width:840px;text-align:center;font-weight:900;letter-spacing:-0.02em;line-height:1.04;color:var(--navy)}
   .t.light{color:#fff}
   .w{display:inline-block;will-change:transform,opacity}
   .hl{position:relative;display:inline-block}
-  .hl i{position:absolute;left:-12px;right:-12px;top:12%;bottom:4%;background:var(--yellow);border-radius:14px;transform:scaleX(0);transform-origin:0 50%}
+  .hl i{position:absolute;left:-14px;right:-14px;top:12%;bottom:4%;background:var(--yellow);border-radius:16px;transform:scaleX(0);transform-origin:0 50%}
   .hl b{position:relative;font-weight:inherit;color:var(--navy)}
-  #house{position:absolute;left:112px;top:596px;width:900px;height:842px;transform:scale(.95);transform-origin:0 0}
+  #house{position:absolute;left:960px;top:119px;width:900px;height:842px}
   .room{position:absolute;left:0;width:900px;height:270px;border-radius:34px;overflow:hidden;
         box-shadow:0 18px 40px rgba(23,32,106,.18);background:#fff}
   .room svg{position:absolute;left:0;width:900px;display:block}
@@ -33,49 +32,43 @@
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="55.6" data-width="1080" data-height="1920">
+<div id="root" data-composition-id="main" data-start="0" data-duration="53.2" data-width="1920" data-height="1080">
 
   <!-- ===================== AUDIO ===================== -->
-  <audio id="a_music" src="assets/audio/music.wav" data-start="0" data-duration="55.6" data-track-index="20" data-volume="0.9"></audio>
-  <audio id="a_sfx" src="assets/audio/sfx.wav" data-start="0" data-duration="55.6" data-track-index="21" data-volume="0.6"></audio>
+  <audio id="a_music" src="assets/audio/music.wav" data-start="0" data-duration="53.2" data-track-index="20" data-volume="0.9"></audio>
+  <audio id="a_sfx" src="assets/audio/sfx.wav" data-start="0" data-duration="53.2" data-track-index="21" data-volume="0.6"></audio>
   <audio id="a_vo1" src="assets/vo/vo1.wav" data-start="0.4"  data-duration="3.94" data-track-index="22" data-volume="1"></audio>
   <audio id="a_vo2" src="assets/vo/vo2.wav" data-start="5.3"  data-duration="8.31" data-track-index="23" data-volume="1"></audio>
   <audio id="a_vo3" src="assets/vo/vo3.wav" data-start="14.6" data-duration="7.18" data-track-index="24" data-volume="1"></audio>
   <audio id="a_vo4" src="assets/vo/vo4.wav" data-start="23.0" data-duration="8.12" data-track-index="25" data-volume="1"></audio>
-  <audio id="a_vo5" src="assets/vo/vo5.wav" data-start="35.9" data-duration="4.68" data-track-index="26" data-volume="1"></audio>
-  <audio id="a_vo6" src="assets/vo/vo6.wav" data-start="42.4" data-duration="9.33" data-track-index="27" data-volume="1"></audio>
+  <audio id="a_vo5" src="assets/vo/vo5.wav" data-start="35.9" data-duration="2.8"  data-track-index="26" data-volume="1"></audio>
+  <audio id="a_vo6" src="assets/vo/vo6.wav" data-start="40.0" data-duration="9.33" data-track-index="27" data-volume="1"></audio>
 
-  <!-- ===================== SCENES 1-3 : rumah ilustrasi ===================== -->
+  <!-- ===================== SCENES 1-3 ===================== -->
   <div id="sc1" class="scene clip" data-start="0" data-duration="22.0" data-track-index="1">
+    <div class="abs" id="geo1" style="left:-170px;top:700px;width:560px;height:560px;border-radius:50%;background:#cfe0ff;opacity:.55"></div>
+    <div class="abs" id="geo2" style="left:700px;top:-160px;width:380px;height:380px;border-radius:96px;background:#ffeeb0;opacity:.5;transform:rotate(18deg)"></div>
 
-    <!-- soft geometric backdrop shapes -->
-    <div class="abs" id="geo1" style="left:-160px;top:1260px;width:560px;height:560px;border-radius:50%;background:#cfe0ff;opacity:.55"></div>
-    <div class="abs" id="geo2" style="left:660px;top:1280px;width:360px;height:360px;border-radius:90px;background:#ffeeb0;opacity:.5;transform:rotate(18deg)"></div>
-
-    <!-- text s1 -->
-    <div id="t1" class="t" style="top:300px;font-size:132px">
-      <div style="height:136px"><span class="w">Nak</span> <span class="hl"><i></i><b class="w">tuam…</b></span></div>
-      <div id="t1b" style="font-size:60px;font-weight:800;color:var(--blue);margin-top:8px;line-height:1.1"><span class="w">tapi</span> <span class="w">semua</span> <span class="w">tengah</span> <span class="hl"><i></i><b class="w">sibuk?</b></span></div>
+    <div id="t1" class="t" style="top:372px;font-size:136px">
+      <div style="height:140px;white-space:nowrap"><span class="w">Nak</span> <span class="hl"><i></i><b class="w">tuam…</b></span></div>
+      <div id="t1b" style="font-size:66px;font-weight:800;color:var(--blue);margin-top:14px;line-height:1.1"><span class="w">tapi</span> <span class="w">semua</span> <span class="w">tengah</span> <span class="hl"><i></i><b class="w">sibuk?</b></span></div>
     </div>
-    <!-- text s2 -->
-    <div id="t2a" class="t" style="top:300px;font-size:104px;opacity:0">
+    <div id="t2a" class="t" style="top:400px;font-size:108px;opacity:0">
       <div><span class="w">Masing-masing</span></div>
       <div><span class="w">ada</span> <span class="hl"><i></i><b class="w">urusan.</b></span></div>
     </div>
-    <div id="t2b" class="t" style="top:300px;font-size:104px;opacity:0">
+    <div id="t2b" class="t" style="top:400px;font-size:108px;opacity:0">
       <div><span class="w">Segan nak</span></div>
       <div><span class="hl"><i></i><b class="w">minta tolong.</b></span></div>
     </div>
-    <!-- text s3 -->
-    <div id="t3a" class="t" style="top:300px;font-size:100px;opacity:0">
+    <div id="t3a" class="t" style="top:330px;font-size:100px;opacity:0">
       <div><span class="w">Nak</span> <span class="w">jaga</span> <span class="w">diri.</span></div>
     </div>
-    <div id="t3b" class="t" style="top:350px;font-size:104px;opacity:0">
+    <div id="t3b" class="t" style="top:440px;font-size:130px;opacity:0">
       <div><span class="w">Nak</span> <span class="hl"><i></i><b class="w">urus</b></span></div>
       <div><span class="w">sendiri.</span></div>
     </div>
 
-    <!-- house -->
     <div id="house">
       <div id="roomA" class="room" style="top:0"></div>
       <div id="roomC" class="room" style="top:572px"></div>
@@ -84,87 +77,80 @@
   </div>
 
   <!-- ===================== wipe -> navy ===================== -->
-  <div id="wipeY" class="abs clip" data-start="21.8" data-duration="33.8" data-track-index="2"
-       style="left:-1260px;top:-840px;width:3600px;height:3600px;border-radius:50%;background:var(--yellow)"></div>
-  <div id="bgNavy" class="abs clip" data-start="21.8" data-duration="33.8" data-track-index="3"
-       style="left:-1260px;top:-840px;width:3600px;height:3600px;border-radius:50%;background:radial-gradient(circle at 50% 46%,#2c42b4 0%,#1b2882 42%,#111a5a 100%)"></div>
+  <div id="wipeY" class="abs clip" data-start="21.8" data-duration="31.4" data-track-index="2"
+       style="left:-440px;top:-860px;width:2800px;height:2800px;border-radius:50%;background:var(--yellow)"></div>
+  <div id="bgNavy" class="abs clip" data-start="21.8" data-duration="31.4" data-track-index="3"
+       style="left:-440px;top:-860px;width:2800px;height:2800px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#2c42b4 0%,#1b2882 42%,#111a5a 100%)"></div>
 
-  <!-- ===================== SCENE 4 : produk ===================== -->
+  <!-- ===================== SCENE 4 ===================== -->
   <div id="sc4" class="scene clip" data-start="22.0" data-duration="13.8" data-track-index="4">
-    <div class="abs" id="g4a" style="left:640px;top:1380px;width:440px;height:440px;border-radius:50%;background:#2d46a6;opacity:.35"></div>
-    <div id="t4h" class="t light" style="top:304px;font-size:90px;color:var(--yellow);font-weight:900;letter-spacing:-0.01em;white-space:nowrap">
+    <div class="abs" id="g4a" style="left:-140px;top:760px;width:480px;height:480px;border-radius:50%;background:#2d46a6;opacity:.35"></div>
+    <div class="abs" id="g4b" style="left:1560px;top:-200px;width:520px;height:520px;border-radius:50%;background:#2d46a6;opacity:.25"></div>
+    <div id="t4h" class="t light" style="left:70px;width:880px;top:330px;font-size:100px;color:var(--yellow);letter-spacing:-0.01em;white-space:nowrap">
       <span class="w">ICE</span> <span class="w">&amp;</span> <span class="w">HOT</span> <span class="w">PACK</span>
     </div>
-    <div id="prodCard" class="card" style="left:120px;top:440px;width:840px;height:420px;opacity:0">
-      <img src="assets/img/pad.jpg" style="left:0;top:0;width:840px;height:420px;object-fit:cover" />
-    </div>
-    <div id="t4c" class="t light" style="top:905px;font-size:86px;line-height:1.08">
+    <div id="t4c" class="t light" style="left:70px;width:880px;top:480px;font-size:96px;line-height:1.08">
       <div><span class="w">Mudah</span> <span class="w">digunakan</span></div>
-      <div style="font-size:52px;font-weight:800;margin-top:14px;color:#cfe0ff"><span class="w">tanpa</span> <span class="w">bantuan</span> <span class="w">orang</span> <span class="w">lain</span></div>
+      <div style="font-size:52px;font-weight:800;margin-top:16px;color:#cfe0ff"><span class="w">tanpa</span> <span class="w">bantuan</span> <span class="w">orang</span> <span class="w">lain</span></div>
     </div>
-    <!-- gallery -->
-    <div id="gallery" class="card" style="left:120px;top:440px;width:840px;height:820px;opacity:0">
-      <img id="ph1" src="assets/img/p_bahu.jpg"     style="left:0;top:0;width:840px;height:1493px;transform-origin:50% 50%" />
-      <img id="ph2" src="assets/img/p_pinggang.jpg" style="left:0;top:0;width:840px;height:1493px" />
-      <img id="ph3" src="assets/img/p_siku.jpg"     style="left:0;top:0;width:840px;height:1493px" />
-      <img id="ph4" src="assets/img/p_lutut.jpg"    style="left:0;top:0;width:840px;height:1493px" />
+    <div id="prodCard" class="card" style="left:1000px;top:335px;width:820px;height:410px;opacity:0">
+      <img src="assets/img/pad.jpg" style="left:0;top:0;width:820px;height:410px;object-fit:cover" />
     </div>
-    <!-- caption pill below gallery/steps -->
-    <div id="capPill" class="abs" style="left:120px;top:1296px;width:840px;height:140px;border-radius:44px;background:rgba(255,255,255,.12);border:3px solid rgba(255,216,0,.8);opacity:0">
-      <div class="t light" style="left:0;top:18px;width:840px;font-size:52px;font-weight:900;line-height:1.1">Mudah digunakan<br><span style="font-size:40px;font-weight:700;color:#cfe0ff">tanpa bantuan orang lain</span></div>
+    <div id="gallery" class="card" style="left:1000px;top:90px;width:820px;height:900px;opacity:0">
+      <img id="ph1" src="assets/img/p_bahu.jpg"     style="left:0;top:0;width:820px;height:1457px;transform-origin:50% 50%" />
+      <img id="ph2" src="assets/img/p_pinggang.jpg" style="left:0;top:0;width:820px;height:1457px" />
+      <img id="ph3" src="assets/img/p_siku.jpg"     style="left:0;top:0;width:820px;height:1457px" />
+      <img id="ph4" src="assets/img/p_lutut.jpg"    style="left:0;top:0;width:820px;height:1457px" />
     </div>
-    <!-- steps -->
-    <div id="stepPill" class="pill" style="left:290px;top:440px;width:500px;height:100px;font-size:62px;line-height:100px;opacity:0">Langkah 1</div>
-    <div id="stepCard" class="card" style="left:150px;top:580px;width:780px;height:440px;opacity:0">
-      <img id="st1" src="assets/img/step1.jpg" style="left:0;top:0;width:780px;height:440px;object-fit:cover" />
-      <img id="st2" src="assets/img/step2.jpg" style="left:0;top:0;width:780px;height:440px;object-fit:cover" />
-      <img id="st3" src="assets/img/step3.jpg" style="left:0;top:0;width:780px;height:440px;object-fit:cover" />
+    <div id="stepPill" class="pill" style="left:1160px;top:130px;width:500px;height:100px;font-size:62px;line-height:100px;opacity:0">Langkah 1</div>
+    <div id="stepCard" class="card" style="left:1000px;top:270px;width:820px;height:462px;opacity:0">
+      <img id="st1" src="assets/img/step1.jpg" style="left:0;top:0;width:820px;height:462px;object-fit:cover" />
+      <img id="st2" src="assets/img/step2.jpg" style="left:0;top:0;width:820px;height:462px;object-fit:cover" />
+      <img id="st3" src="assets/img/step3.jpg" style="left:0;top:0;width:820px;height:462px;object-fit:cover" />
     </div>
-    <div id="dots" class="abs" style="left:0;top:1090px;width:1080px;height:40px">
-      <div id="d1" class="abs" style="left:420px;top:0;width:36px;height:36px;border-radius:50%;background:var(--yellow)"></div>
-      <div id="d2" class="abs" style="left:522px;top:0;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.3)"></div>
-      <div id="d3" class="abs" style="left:624px;top:0;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.3)"></div>
+    <div id="dots" class="abs" style="left:1000px;top:800px;width:820px;height:40px">
+      <div id="d1" class="abs" style="left:290px;top:0;width:36px;height:36px;border-radius:50%;background:var(--yellow)"></div>
+      <div id="d2" class="abs" style="left:392px;top:0;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.3)"></div>
+      <div id="d3" class="abs" style="left:494px;top:0;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.3)"></div>
     </div>
   </div>
 
-  <!-- ===================== SCENE 5 : harga ===================== -->
-  <div id="sc5" class="scene clip" data-start="35.4" data-duration="6.8" data-track-index="5">
-    <div class="abs" id="g5a" style="left:0px;top:1330px;width:420px;height:420px;border-radius:50%;background:#2d46a6;opacity:.35"></div>
-    <div id="prod5" class="card" style="left:200px;top:320px;width:680px;height:340px;border-radius:30px;opacity:0">
-      <img src="assets/img/pad.jpg" style="left:0;top:0;width:680px;height:340px;object-fit:cover" />
+  <!-- ===================== SCENE 5 : tempat beli ===================== -->
+  <div id="sc5" class="scene clip" data-start="35.4" data-duration="4.4" data-track-index="5">
+    <div class="abs" id="g5a" style="left:1500px;top:760px;width:520px;height:520px;border-radius:50%;background:#2d46a6;opacity:.3"></div>
+    <div id="prod5" class="card" style="left:110px;top:290px;width:800px;height:400px;border-radius:34px;opacity:0">
+      <img src="assets/img/pad.jpg" style="left:0;top:0;width:800px;height:400px;object-fit:cover" />
     </div>
-    <div id="rmWrap" class="abs" style="left:120px;top:720px;width:840px;height:340px;overflow:hidden">
-      <div id="rm" class="abs" style="left:0;width:840px;top:0;font-size:300px;font-weight:900;color:var(--yellow);letter-spacing:-0.03em;line-height:340px;text-align:center">RM45</div>
-    </div>
-    <div id="rmBar" class="abs" style="left:120px;top:720px;width:840px;height:340px;background:#ffd800;border-radius:20px;opacity:.95"></div>
-    <div id="t5loc" class="t light" style="top:1110px;width:840px;font-size:46px;font-weight:700;line-height:1.15;color:#fff">
-      <div><span class="w">Tersedia di mana-mana cawangan</span></div>
-      <div style="font-size:88px;font-weight:900;color:var(--yellow);margin-top:8px"><span class="w">Terapi Tok Wan</span></div>
+    <div id="t5loc" class="t light" style="left:990px;width:820px;top:340px;font-size:62px;font-weight:700;line-height:1.15;color:#fff">
+      <div><span class="w">Tersedia di mana-mana</span></div>
+      <div><span class="w">cawangan</span></div>
+      <div style="font-size:92px;font-weight:900;color:var(--yellow);margin-top:14px;white-space:nowrap"><span class="w">Terapi Tok Wan</span></div>
     </div>
   </div>
 
   <!-- ===================== SCENE 6 : penutup ===================== -->
-  <div id="sc6" class="scene clip" data-start="41.9" data-duration="13.7" data-track-index="6">
-    <div class="abs" id="g6a" style="left:640px;top:1480px;width:520px;height:520px;border-radius:50%;background:#2d46a6;opacity:.3"></div>
-    <div id="t6a" class="t light" style="top:310px;font-size:78px;line-height:1.06">
-      <div><span class="w">Nak tuam,</span> <span class="w">tak perlu</span></div>
+  <div id="sc6" class="scene clip" data-start="39.5" data-duration="13.7" data-track-index="6">
+    <div class="abs" id="g6a" style="left:-160px;top:-160px;width:460px;height:460px;border-radius:50%;background:#2d46a6;opacity:.3"></div>
+    <div id="t6a" class="t light" style="top:360px;font-size:112px;line-height:1.06">
+      <div><span class="w">Nak tuam,</span></div>
+      <div><span class="w">tak perlu</span></div>
       <div><span class="hl"><i></i><b class="w">tunggu orang.</b></span></div>
     </div>
-    <div id="logoCard" class="card" style="left:140px;top:540px;width:800px;height:387px;border-radius:28px;opacity:0">
+    <div id="logoCard" class="card" style="left:1010px;top:120px;width:800px;height:387px;border-radius:28px;opacity:0">
       <img src="assets/img/logo.jpg" style="left:0;top:0;width:800px;height:387px;object-fit:cover" />
     </div>
-    <div id="t6b" class="t light" style="top:970px;width:840px;font-size:42px;font-weight:700;line-height:1.15;color:#fff">
+    <div id="t6b" class="t light" style="left:1000px;width:820px;top:550px;font-size:44px;font-weight:700;line-height:1.15;color:#fff">
       <div><span class="w">Dapatkan di mana-mana cawangan</span></div>
-      <div style="font-weight:900;font-size:62px;color:var(--yellow)"><span class="w">Terapi Tok Wan</span></div>
+      <div style="font-weight:900;font-size:68px;color:var(--yellow)"><span class="w">Terapi Tok Wan</span></div>
     </div>
-    <div id="t6c" class="t light" style="top:1128px;width:840px;font-size:42px;font-weight:700"><span class="w">atau WhatsApp</span></div>
-    <div id="waRow" class="abs" style="left:150px;top:1200px;width:780px;height:132px;border-radius:70px;background:#fff;opacity:0;box-shadow:0 18px 40px rgba(0,0,0,.35)">
-      <svg class="abs" style="left:18px;top:16px" width="100" height="100" viewBox="0 0 112 112">
+    <div id="t6c" class="t light" style="left:1000px;width:820px;top:728px;font-size:40px;font-weight:700"><span class="w">atau WhatsApp</span></div>
+    <div id="waRow" class="abs" style="left:1030px;top:800px;width:760px;height:130px;border-radius:70px;background:#fff;opacity:0;box-shadow:0 18px 40px rgba(0,0,0,.35)">
+      <svg class="abs" style="left:16px;top:15px" width="100" height="100" viewBox="0 0 112 112">
         <circle cx="56" cy="56" r="56" fill="#25D366"/>
         <path d="M56 24a32 32 0 0 0-27.6 48.2L24 88l16.4-4.3A32 32 0 1 0 56 24z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
         <path d="M44 41c1.3 7.6 6 14.4 14 18.6 4 2.1 7.6 3.6 10.4 1.6l3-2.7-6-5-3 2.4c-3.6-1.7-6.6-4.7-8.2-8.2l2.4-2.7-4.2-6.5-3.4 1.9c-2.6 1.4-4.2 3.6-5 6.6z" fill="#fff" transform="scale(.9) translate(8 6)"/>
       </svg>
-      <div id="phone" class="abs" style="left:130px;top:0;width:620px;height:132px;font-size:84px;font-weight:900;line-height:132px;color:var(--navy);letter-spacing:.01em;text-align:center">0109391557</div>
+      <div id="phone" class="abs" style="left:124px;top:0;width:610px;height:130px;font-size:84px;font-weight:900;line-height:130px;color:var(--navy);letter-spacing:.01em;text-align:center">0109391557</div>
     </div>
   </div>
 
@@ -264,18 +250,14 @@ document.getElementById('roomC').innerHTML=roomC;
 document.getElementById('roomB').innerHTML=roomB;
 
 /* ------------------------------------------------------------------ */
-/* Timeline                                                            */
+/* Timeline (16:9)                                                     */
 /* ------------------------------------------------------------------ */
 window.__timelines=window.__timelines||{};
 const tl=gsap.timeline({paused:true});
 const EO='power3.out', EB='back.out(1.6)', EI='power2.inOut';
-const q=s=>document.querySelector(s);
 
-/* initial states */
 gsap.set(['#t1 .w','#t2a .w','#t2b .w','#t3a .w','#t3b .w','#t4h .w','#t4c .w','#t5loc .w','#t6a .w','#t6b .w','#t6c .w'],{opacity:0});
-gsap.set('#roomA,#roomB,#roomC',{opacity:1});
 gsap.set(['#wipeY','#bgNavy'],{scale:0});
-gsap.set('#rmBar',{scaleX:0,transformOrigin:'0 50%'});
 gsap.set('#t2a,#t2b,#t3a,#t3b',{opacity:1});
 gsap.set(['#ph2','#ph3','#ph4'],{clipPath:'inset(0 100% 0 0)'});
 gsap.set(['#st2','#st3'],{clipPath:'inset(0 100% 0 0)'});
@@ -283,33 +265,26 @@ gsap.set('#armBr',{svgOrigin:'362 640'}); gsap.set('#armBl',{svgOrigin:'538 640'
 gsap.set('#clkMin',{svgOrigin:'690 72'});
 gsap.set(['#lapA','#penC'],{transformOrigin:'50% 50%'});
 
-/* ---------- helpers ---------- */
-function wordsIn(sel,at,gap=0.09,d=0.5,y=60){
-  tl.fromTo(sel+' .w',{opacity:0,y:y,rotation:3},{opacity:1,y:0,rotation:0,duration:d,ease:EB,stagger:gap},at);
-}
 function hl(sel,at,d=0.45){ tl.to(sel+' .hl i',{scaleX:1,duration:d,ease:'power3.out'},at); }
 function outBlock(sel,at,d=0.28,dy=-50){ tl.to(sel,{opacity:0,y:dy,duration:d,ease:'power2.in'},at); }
+const pop=(sel,at,stag=0.1,d=0.5)=>tl.fromTo(sel,{opacity:0,y:60,rotation:3},{opacity:1,y:0,rotation:0,duration:d,ease:EB,stagger:stag},at);
 
 /* ---------- SCENE 1 : 0 – 5.0 ---------- */
-// rooms open
-tl.fromTo('#roomA',{opacity:1,scaleY:.5,transformOrigin:'50% 0%'},{opacity:1,scaleY:1,duration:.55,ease:EB},0.0);
-tl.fromTo('#roomB',{opacity:1,scaleY:.5,transformOrigin:'50% 50%'},{opacity:1,scaleY:1,duration:.55,ease:EB},0.12);
-tl.fromTo('#roomC',{opacity:1,scaleY:.5,transformOrigin:'50% 100%'},{opacity:1,scaleY:1,duration:.55,ease:EB},0.24);
+tl.fromTo('#roomA',{scaleY:.5,transformOrigin:'50% 0%'},{scaleY:1,duration:.55,ease:EB},0.0);
+tl.fromTo('#roomB',{scaleY:.5,transformOrigin:'50% 50%'},{scaleY:1,duration:.55,ease:EB},0.12);
+tl.fromTo('#roomC',{scaleY:.5,transformOrigin:'50% 100%'},{scaleY:1,duration:.55,ease:EB},0.24);
 tl.fromTo('#geo1',{scale:.6,opacity:0},{scale:1,opacity:.55,duration:1.2,ease:EO},0.1);
 tl.fromTo('#geo2',{scale:.6,opacity:0,rotation:-20},{scale:1,opacity:.5,rotation:18,duration:1.2,ease:EO},0.1);
-// text
 gsap.set('#t1 > div:first-child .w',{opacity:1});
-tl.fromTo('#t1 > div:first-child .w',{y:0,scale:1.18,rotation:-2},{scale:1,rotation:0,duration:.6,ease:EB,stagger:.1},0.05);
+tl.fromTo('#t1 > div:first-child .w',{scale:1.18,rotation:-2},{scale:1,rotation:0,duration:.6,ease:EB,stagger:.1},0.05);
 hl('#t1 > div:first-child',0.7);
 tl.fromTo('#t1b .w',{opacity:0,y:50},{opacity:1,y:0,duration:.45,ease:EB,stagger:.1},2.85);
 hl('#t1b',3.55);
-// attention shifts to the busy family rooms
 tl.to('#roomB',{opacity:.55,duration:.4},2.9);
 tl.to(['#roomA','#roomC'],{scale:1.03,duration:.5,ease:EI},2.9);
-// idle / activity loops (finite)
 tl.to('#bobB',{y:3,duration:.9,yoyo:true,repeat:13,ease:'sine.inOut'},0.6);
-tl.to(['#hndA1'],{y:-5,duration:.11,yoyo:true,repeat:110,ease:'none'},0.8);
-tl.to(['#hndA2'],{y:-5,duration:.13,yoyo:true,repeat:95,ease:'none'},0.86);
+tl.to('#hndA1',{y:-5,duration:.11,yoyo:true,repeat:110,ease:'none'},0.8);
+tl.to('#hndA2',{y:-5,duration:.13,yoyo:true,repeat:95,ease:'none'},0.86);
 tl.to('#penC',{x:-14,duration:.28,yoyo:true,repeat:50,ease:'sine.inOut'},0.9);
 tl.to('#bobA',{y:2,duration:.6,yoyo:true,repeat:30,ease:'sine.inOut'},0.9);
 tl.to('#clkMin',{rotation:360,duration:14,ease:'none'},0.3);
@@ -318,17 +293,14 @@ outBlock('#t1',4.55);
 /* ---------- SCENE 2 : 5.0 – 14.2 ---------- */
 tl.to('#roomA,#roomC',{scale:1.06,duration:.5,ease:EI},4.6);
 tl.to('#roomB',{opacity:.7,duration:.4},4.6);
-// text 2a on "Masing-masing ada urusan"
-tl.fromTo('#t2a > div:first-child .w',{opacity:0,y:70,rotation:3},{opacity:1,y:0,rotation:0,duration:.5,ease:EB},7.0);
-tl.fromTo('#t2a > div:last-child .w',{opacity:0,y:70,rotation:3},{opacity:1,y:0,rotation:0,duration:.5,ease:EB,stagger:.12},7.25);
+pop('#t2a > div:first-child .w',7.0,.1);
+pop('#t2a > div:last-child .w',7.25,.12);
 hl('#t2a',7.65);
 outBlock('#t2a',9.8);
-// text 2b on "segan nak minta tolong"
-tl.fromTo('#t2b > div:first-child .w',{opacity:0,y:70,rotation:3},{opacity:1,y:0,rotation:0,duration:.5,ease:EB},10.0);
-tl.fromTo('#t2b > div:last-child .w',{opacity:0,y:70,rotation:3},{opacity:1,y:0,rotation:0,duration:.5,ease:EB},10.2);
+pop('#t2b > div:first-child .w',10.0,.1);
+pop('#t2b > div:last-child .w',10.2,.1);
 hl('#t2b',10.55);
 outBlock('#t2b',12.6);
-// he looks at them, nearly asks, lowers hand
 tl.to('#Beyes',{x:5,y:-5,duration:.3,ease:EI},5.4);
 tl.to('#Beyes',{x:-3,y:5,duration:.3,ease:EI},8.3);
 tl.to('#Beyes',{x:5,y:-5,duration:.3,ease:EI},9.2);
@@ -337,25 +309,21 @@ tl.to('#armBl',{rotation:-100,duration:.7,ease:'power2.out'},10.2);
 tl.to('#armBl',{rotation:-92,duration:.5,yoyo:true,repeat:1,ease:'sine.inOut'},10.9);
 tl.to('#armBl',{rotation:0,duration:.7,ease:'power2.inOut'},12.0);
 tl.to('#Bmouth',{attr:{d:'M-9 16 Q0 12 9 16'},duration:.3},11.6);
-// family panels slide aside
-tl.to('#roomA',{x:-1300,duration:.75,ease:'power3.in'},12.8);
-tl.to('#roomC',{x:1300,duration:.75,ease:'power3.in'},12.8);
+tl.to('#roomA',{y:-560,opacity:0,duration:.75,ease:'power3.in'},12.8);
+tl.to('#roomC',{y:560,opacity:0,duration:.75,ease:'power3.in'},12.8);
 tl.to('#roomB',{opacity:1,scale:1,duration:.4},12.8);
 
-/* ---------- SCENE 3 : 14.2 – 22.6 (space opens) ---------- */
-tl.to('#roomB',{y:-286,height:760,duration:1.1,ease:'power3.inOut'},13.1);
-tl.to('#roomB',{borderRadius:44,duration:1.1},13.1);
+/* ---------- SCENE 3 : 14.2 – 22.0 ---------- */
+tl.to('#roomB',{y:-286,height:760,borderRadius:44,duration:1.1,ease:'power3.inOut'},13.1);
 tl.to('#Bmouth',{attr:{d:'M-12 12 Q0 26 12 12'},duration:.4},15.4);
 tl.to('#Beyes',{y:-1,duration:.3},15.4);
-tl.fromTo('#t3a .w',{opacity:0,y:70,rotation:3},{opacity:1,y:0,rotation:0,duration:.55,ease:EB,stagger:.13},15.35);
-// emphasis shifts to "Nak urus sendiri."
-tl.to('#t3a',{scale:.5,opacity:.6,duration:.5,ease:EI,transformOrigin:'50% 0%'},18.35);
+pop('#t3a .w',15.35,.13,.55);
+tl.to('#t3a',{scale:.55,opacity:.6,duration:.5,ease:EI,transformOrigin:'50% 0%'},18.35);
 tl.fromTo('#t3b .w',{opacity:0,y:80,rotation:-3,scale:1.2},{opacity:1,y:0,rotation:0,scale:1,duration:.5,ease:EB,stagger:.12},18.45);
 hl('#t3b',18.85,.5);
 tl.fromTo('#t3b',{x:0},{x:6,duration:.05,yoyo:true,repeat:5},18.55);
 tl.to('#bobB',{y:-3,duration:1.1,yoyo:true,repeat:6,ease:'sine.inOut'},14.5);
 tl.to('#plantB',{rotation:2,duration:1.4,yoyo:true,repeat:5,ease:'sine.inOut',svgOrigin:'98 690'},14.5);
-// push + exit
 tl.to('#roomB',{scale:1.04,duration:6,ease:'none',transformOrigin:'50% 50%'},15.6);
 outBlock('#t3a',21.2,.3,-40); outBlock('#t3b',21.2,.3,-40);
 
@@ -371,13 +339,9 @@ tl.fromTo('#prodCard img',{scale:1.18},{scale:1,duration:.9,ease:'power3.out'},2
 tl.fromTo('#t4c > div:first-child .w',{opacity:0,y:50},{opacity:1,y:0,duration:.45,ease:EB,stagger:.12},24.05);
 tl.fromTo('#t4c > div:last-child .w',{opacity:0,y:40},{opacity:1,y:0,duration:.4,ease:EB,stagger:.1},25.0);
 tl.to('#prodCard img',{scale:1.06,duration:3.6,ease:'none'},24.1);
-// product -> gallery with real self-use photos
-tl.to('#prodCard',{x:-1100,duration:.5,ease:'power3.in'},26.75);
-tl.to('#t4c',{opacity:0,y:30,duration:.3},26.75);
+tl.to('#prodCard',{x:1100,opacity:0,duration:.5,ease:'power3.in'},26.75);
 tl.fromTo('#gallery',{opacity:0,x:1100},{opacity:1,x:0,duration:.6,ease:'power3.out'},26.9);
-tl.fromTo('#capPill',{opacity:0,y:40},{opacity:1,y:0,duration:.45,ease:EB},27.2);
-// object-position per photo (shift via y offset since images are 1600 tall cover)
-gsap.set('#ph1',{y:-250}); gsap.set('#ph2',{y:-520}); gsap.set('#ph3',{y:-410}); gsap.set('#ph4',{y:-490});
+gsap.set('#ph1',{y:-206}); gsap.set('#ph2',{y:-453}); gsap.set('#ph3',{y:-352}); gsap.set('#ph4',{y:-424});
 tl.to('#ph1',{scale:1.07,duration:1.2,ease:'none'},26.9);
 tl.to('#ph2',{clipPath:'inset(0 0% 0 0)',duration:.4,ease:'power3.inOut'},27.95);
 tl.fromTo('#ph2',{scale:1.0},{scale:1.07,duration:1.2,ease:'none'},27.95);
@@ -385,8 +349,7 @@ tl.to('#ph3',{clipPath:'inset(0 0% 0 0)',duration:.4,ease:'power3.inOut'},28.95)
 tl.fromTo('#ph3',{scale:1.0},{scale:1.07,duration:1.2,ease:'none'},28.95);
 tl.to('#ph4',{clipPath:'inset(0 0% 0 0)',duration:.4,ease:'power3.inOut'},29.95);
 tl.fromTo('#ph4',{scale:1.0},{scale:1.07,duration:1.4,ease:'none'},29.95);
-// 3-step graphic (after VO)
-tl.to('#gallery',{x:-1150,duration:.5,ease:'power3.in'},31.2);
+tl.to('#gallery',{x:1100,opacity:0,duration:.5,ease:'power3.in'},31.2);
 gsap.set('#stepPill',{opacity:0,y:-40,scale:.7});
 tl.to('#stepPill',{opacity:1,y:0,scale:1,duration:.4,ease:EB},31.5);
 tl.fromTo('#stepCard',{opacity:0,x:600},{opacity:1,x:0,duration:.5,ease:'power3.out'},31.4);
@@ -403,37 +366,31 @@ tl.fromTo('#dots',{opacity:0},{opacity:1,duration:.3},31.5);
 tl.to('#d1',{backgroundColor:'rgba(255,255,255,.3)',duration:.2},32.7); tl.to('#d2',{backgroundColor:'#ffd800',duration:.2},32.7);
 tl.to('#d2',{backgroundColor:'rgba(255,255,255,.3)',duration:.2},34.0); tl.to('#d3',{backgroundColor:'#ffd800',duration:.2},34.0);
 tl.to('#stepCard',{scale:1.03,duration:1.4,ease:'none'},34.0);
-// exit scene 4
-tl.to(['#stepCard','#stepPill','#dots','#capPill','#t4h'],{opacity:0,y:-60,duration:.35,ease:'power2.in'},35.1);
+tl.to(['#stepCard','#stepPill','#dots','#t4h','#t4c'],{opacity:0,y:-50,duration:.35,ease:'power2.in'},35.1);
 
-/* ---------- SCENE 5 : 35.4 – 42.2 ---------- */
-tl.fromTo('#prod5',{opacity:0,y:-80,scale:.9},{opacity:1,y:0,scale:1,duration:.6,ease:EB},35.6);
-tl.to('#prod5 img',{scale:1.05,duration:6,ease:'none'},35.6);
-// RM45 mask reveal 36.7
-tl.fromTo('#rmBar',{scaleX:0,transformOrigin:'0 50%'},{scaleX:1,duration:.3,ease:'power2.in'},36.55);
-tl.set('#rmBar',{transformOrigin:'100% 50%'},36.85);
-tl.to('#rmBar',{scaleX:0,duration:.35,ease:'power2.out'},36.86);
-tl.fromTo('#rm',{opacity:0,scale:1.25,y:30},{opacity:1,scale:1,y:0,duration:.45,ease:'power3.out'},36.7);
-tl.fromTo('#rm',{x:0},{x:8,duration:.05,yoyo:true,repeat:5},37.1);
-tl.fromTo('#t5loc > div:first-child .w',{opacity:0,y:40},{opacity:1,y:0,duration:.45,ease:EB},37.8);
-tl.fromTo('#t5loc > div:last-child .w',{opacity:0,y:50,scale:.8},{opacity:1,y:0,scale:1,duration:.5,ease:EB},38.05);
-tl.to('#rm',{scale:1.04,duration:4,ease:'none'},37.6);
-// exit
-tl.to(['#prod5','#rmWrap','#t5loc'],{opacity:0,y:-50,duration:.3,ease:'power2.in'},41.7);
+/* ---------- SCENE 5 : 35.4 – 39.8 (tempat beli, tanpa harga) ---------- */
+tl.fromTo('#prod5',{opacity:0,x:-120,scale:.92},{opacity:1,x:0,scale:1,duration:.6,ease:EB},35.6);
+tl.to('#prod5 img',{scale:1.05,duration:4,ease:'none'},35.6);
+tl.fromTo('#t5loc > div:nth-child(1) .w',{opacity:0,y:40},{opacity:1,y:0,duration:.45,ease:EB},36.0);
+tl.fromTo('#t5loc > div:nth-child(2) .w',{opacity:0,y:40},{opacity:1,y:0,duration:.45,ease:EB},36.25);
+tl.fromTo('#t5loc > div:nth-child(3) .w',{opacity:0,y:60,scale:.8},{opacity:1,y:0,scale:1,duration:.55,ease:EB},37.3);
+tl.to(['#prod5','#t5loc'],{opacity:0,y:-40,duration:.3,ease:'power2.in'},39.2);
 
-/* ---------- SCENE 6 : 41.9 – 55.6 ---------- */
-tl.fromTo('#t6a > div:first-child .w',{opacity:0,y:70,rotation:3},{opacity:1,y:0,rotation:0,duration:.5,ease:EB},42.5);
-tl.fromTo('#t6a > div:last-child .w',{opacity:0,y:70,rotation:3},{opacity:1,y:0,rotation:0,duration:.5,ease:EB,stagger:.12},43.15);
-hl('#t6a',43.6);
-tl.fromTo('#logoCard',{opacity:0,y:60,scale:.9,clipPath:'inset(0 100% 0 0 round 30px)'},{opacity:1,y:0,scale:1,clipPath:'inset(0 0% 0 0 round 30px)',duration:.7,ease:'power3.out'},46.9);
-tl.to('#logoCard img',{scale:1.04,duration:8,ease:'none'},46.9);
-tl.fromTo('#t6b > div:first-child .w',{opacity:0,y:40},{opacity:1,y:0,duration:.45,ease:EB},46.6);
-tl.fromTo('#t6b > div:last-child .w',{opacity:0,y:40,scale:.85},{opacity:1,y:0,scale:1,duration:.45,ease:EB},47.05);
-tl.fromTo('#t6c .w',{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:EB},47.6);
-tl.fromTo('#waRow',{opacity:0,y:60,scale:.9},{opacity:1,y:0,scale:1,duration:.55,ease:EB},47.8);
-tl.fromTo('#phone',{scale:.92},{scale:1,duration:.5,ease:EB},47.9);
-// settle: motion stops for the last ~3 s so number + location can be read
-tl.to('#waRow',{scale:1.015,duration:2.4,yoyo:true,repeat:1,ease:'sine.inOut'},49.5);
+/* ---------- SCENE 6 : 39.5 – 53.2 ---------- */
+tl.fromTo('#t6a > div:nth-child(1) .w',{opacity:0,y:70,rotation:3},{opacity:1,y:0,rotation:0,duration:.5,ease:EB},40.1);
+tl.fromTo('#t6a > div:nth-child(2) .w',{opacity:0,y:70,rotation:3},{opacity:1,y:0,rotation:0,duration:.5,ease:EB},40.5);
+tl.fromTo('#t6a > div:nth-child(3) .w',{opacity:0,y:70,rotation:3},{opacity:1,y:0,rotation:0,duration:.5,ease:EB},40.85);
+gsap.set('#t6a .hl b',{color:'#ffffff'});
+hl('#t6a',41.3);
+tl.to('#t6a .hl b',{color:'#17206a',duration:.2},41.35);
+tl.fromTo('#logoCard',{opacity:0,y:60,scale:.9,clipPath:'inset(0 100% 0 0 round 28px)'},{opacity:1,y:0,scale:1,clipPath:'inset(0 0% 0 0 round 28px)',duration:.7,ease:'power3.out'},44.5);
+tl.to('#logoCard img',{scale:1.04,duration:8,ease:'none'},44.5);
+tl.fromTo('#t6b > div:first-child .w',{opacity:0,y:40},{opacity:1,y:0,duration:.45,ease:EB},44.2);
+tl.fromTo('#t6b > div:last-child .w',{opacity:0,y:40,scale:.85},{opacity:1,y:0,scale:1,duration:.45,ease:EB},44.65);
+tl.fromTo('#t6c .w',{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:EB},45.2);
+tl.fromTo('#waRow',{opacity:0,y:60,scale:.9},{opacity:1,y:0,scale:1,duration:.55,ease:EB},45.4);
+tl.fromTo('#phone',{scale:.92},{scale:1,duration:.5,ease:EB},45.5);
+tl.to('#waRow',{scale:1.015,duration:2.4,yoyo:true,repeat:1,ease:'sine.inOut'},47.1);
 
 window.__timelines["main"]=tl;
 tl.seek(0);
