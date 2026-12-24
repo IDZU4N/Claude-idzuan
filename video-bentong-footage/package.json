@@ -1,0 +1,17 @@
+{
+  "name": "motion-ad-bentong",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "gsap": "^3.15.1",
+    "hyperframes": "^0.10.68"
+  }
+}
