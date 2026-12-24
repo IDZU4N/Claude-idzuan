@@ -1,0 +1,197 @@
+{
+ "voice_id": "T2pTFYGMhHg1r1W2eqA1",
+ "voice_name": "IDZUAN MORNING VOICE (suara klon pemilik akaun)",
+ "model": "eleven_multilingual_v2",
+ "lines": [
+  {
+   "id": "01a",
+   "scene": 1,
+   "start": 0.35,
+   "limit": 9.9,
+   "text": "Nak bangun ambil wuduk… aduh, tumit rasa macam terpijak paku! Jalan sikit, lega pula. Pernah rasa macam ni?"
+  },
+  {
+   "id": "02a",
+   "scene": 2,
+   "start": 10.35,
+   "limit": 17.0,
+   "text": "Bila dah lama berdiri di gerai, sakit tu datang balik. Betis pun rasa ketat."
+  },
+  {
+   "id": "02b",
+   "scene": 2,
+   "start": 16.6,
+   "limit": 24.9,
+   "text": "Sakit bawah tumit macam ni boleh jadi tanda plantar fasciitis. Tapi sakit betis pula boleh ada punca lain."
+  },
+  {
+   "id": "03a",
+   "scene": 3,
+   "start": 25.25,
+   "limit": 35.75,
+   "text": "Sebelum urut, tengok dulu. Kalau sebelah betis sakit dan bengkak, terutama kalau terasa panas atau kemerahan, jangan urut. Dapatkan pemeriksaan segera."
+  },
+  {
+   "id": "03b",
+   "scene": 3,
+   "start": 36.0,
+   "limit": 40.9,
+   "text": "Kalau sesak nafas atau sakit dada, terus telefon sembilan sembilan sembilan.",
+   "sub": "Kalau sesak nafas atau sakit dada, terus telefon 999."
+  },
+  {
+   "id": "04a",
+   "scene": 4,
+   "start": 41.35,
+   "limit": 50.0,
+   "text": "Kalau tumit sakit bila lama berdiri, cuba buat kerja macam kupas bawang sambil duduk. Kurangkan dulu aktiviti yang buat sakit bertambah."
+  },
+  {
+   "id": "04b",
+   "scene": 4,
+   "start": 50.2,
+   "limit": 55.9,
+   "text": "Pakai kasut yang empuk di tumit dan menyokong lengkung tapak kaki."
+  },
+  {
+   "id": "05a",
+   "scene": 5,
+   "start": 56.35,
+   "limit": 61.2,
+   "text": "Duduk di tepi katil. Letak buku lali kanan atas paha kiri."
+  },
+  {
+   "id": "05b",
+   "scene": 5,
+   "start": 61.3,
+   "limit": 65.9,
+   "text": "Tarik jari kaki kanan perlahan-lahan ke arah tulang kering."
+  },
+  {
+   "id": "05c",
+   "scene": 5,
+   "start": 66.05,
+   "limit": 68.4,
+   "text": "Tahan sepuluh saat."
+  },
+  {
+   "id": "05d",
+   "scene": 5,
+   "start": 69.0,
+   "limit": 75.8,
+   "text": "Cukup rasa tegang sikit di tapak kaki."
+  },
+  {
+   "id": "05e",
+   "scene": 5,
+   "start": 76.05,
+   "limit": 77.9,
+   "text": "Sekarang, lepaskan."
+  },
+  {
+   "id": "06a",
+   "scene": 6,
+   "start": 78.3,
+   "limit": 83.0,
+   "text": "Kalau betis cuma tegang dan tak cedera, letak tangan pada dinding."
+  },
+  {
+   "id": "06b",
+   "scene": 6,
+   "start": 83.2,
+   "limit": 89.9,
+   "text": "Kaki kanan ke belakang, lutut lurus. Bengkokkan lutut depan perlahan-lahan."
+  },
+  {
+   "id": "06c",
+   "scene": 6,
+   "start": 90.05,
+   "limit": 92.4,
+   "text": "Tahan sepuluh saat."
+  },
+  {
+   "id": "06d",
+   "scene": 6,
+   "start": 93.0,
+   "limit": 99.8,
+   "text": "Pastikan tumit belakang kekal di lantai. Kalau sakit, berhenti."
+  },
+  {
+   "id": "06e",
+   "scene": 6,
+   "start": 100.05,
+   "limit": 101.9,
+   "text": "Sekarang, relaks."
+  },
+  {
+   "id": "07a",
+   "scene": 7,
+   "start": 102.3,
+   "limit": 108.6,
+   "text": "Kalau betis tiba-tiba sakit masa berlari, berhenti dulu. Jangan terus urut atau paksa regang."
+  },
+  {
+   "id": "07b",
+   "scene": 7,
+   "start": 108.8,
+   "limit": 115.4,
+   "text": "Kalau sakit teruk, kaki kebas, atau ada diabetes dan kaki sakit, jumpa doktor segera."
+  },
+  {
+   "id": "07c",
+   "scene": 7,
+   "start": 115.6,
+   "limit": 119.9,
+   "text": "Kalau tumit masih sakit selepas dua minggu, jumpa doktor juga."
+  },
+  {
+   "id": "08a",
+   "scene": 8,
+   "start": 120.35,
+   "limit": 132.9,
+   "text": "Di Terapi Tok Wan Bentong, kami nak dengar dulu. Sakit dekat mana? Sejak bila? Masa mula pijak lantai, atau lepas lama berdiri? Dari situ, kita bincang pilihan yang sesuai."
+  },
+  {
+   "id": "09a",
+   "scene": 9,
+   "start": 133.35,
+   "limit": 143.4,
+   "text": "Untuk betis yang lenguh selepas aktiviti, antara pilihan kami ialah Sport Massage. Tengok cara perawat menyokong kaki sambil mengurut otot betis."
+  },
+  {
+   "id": "09b",
+   "scene": 9,
+   "start": 143.6,
+   "limit": 148.9,
+   "text": "Kalau tekanan terasa terlalu kuat, beritahu perawat. Tak perlu tahan sakit."
+  },
+  {
+   "id": "10a",
+   "scene": 10,
+   "start": 149.05,
+   "limit": 158.45,
+   "text": "Untuk sakit tumit yang berpanjangan walaupun dah cuba penjagaan awal, terapi shockwave boleh dipertimbangkan selepas penilaian. Kesesuaiannya berbeza bagi setiap orang."
+  },
+  {
+   "id": "10b",
+   "scene": 10,
+   "start": 158.5,
+   "limit": 164.9,
+   "text": "Di Bentong, kami juga menyediakan Urut Pasak dan bekam."
+  },
+  {
+   "id": "11a",
+   "scene": 11,
+   "start": 165.3,
+   "limit": 169.4,
+   "text": "Simpan video ni sebagai panduan esok pagi."
+  },
+  {
+   "id": "11b",
+   "scene": 11,
+   "start": 169.6,
+   "limit": 178.8,
+   "text": "Nak tanya tentang sesi di Bentong? WhatsApp kami. Taip saja, “Salam, saya nak tanya pasal sakit tumit.” Kalau betis yang lenguh, beritahu kami juga."
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+# media tidak dimasukkan ke git (repo awam): suara klon, logo, gambar premis, fon
+audio/
+assets/
+src/cues.js
