@@ -3,52 +3,62 @@ import json, os, re, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "..", "..", "output", "bentong-langkah-pertama-v1")
 cfg = json.load(open(f"{ROOT}/script/vo.json", encoding="utf-8"))
-SLOW = {"02b": ("plantar fasiaitis", 0.84)}   # sebut lebih perlahan kali pertama
-DUR, SR = 180.0, 48000
+SLOW = ("plantar fasiaitis", 0.92)   # sebut lebih perlahan kali pertama
+CUT = cfg["cut"]; SHIFT = CUT[1] - CUT[0]; DUR, SR = 180.0 - SHIFT, 48000
 os.makedirs(OUT, exist_ok=True)
+out_t = lambda t: t if t < CUT[0] else t - SHIFT          # papan cerita -> video
+board_t = lambda t: t if t < CUT[0] else t + SHIFT        # video -> papan cerita
 
 def run(*a): return subprocess.run(a, check=True, capture_output=True, text=True)
 def probe(p): return float(run("ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p).stdout)
 
-lines, inputs, filters = [], [], []
-for n, l in enumerate(cfg["lines"]):
-    meta = json.load(open(f"{ROOT}/audio/vo/{l['id']}.json", encoding="utf-8"))
+def scene_words(scene):   # perkataan + masa dalam rakaman babak (tanda [nada] dibuang)
+    meta = json.load(open(f"{ROOT}/audio/vo/s{scene:02}.json", encoding="utf-8"))
     al = meta["alignment"]; chars = "".join(al["characters"])
-    st, en = al["character_start_times_seconds"][:], al["character_end_times_seconds"][:]
-    src, wav = f"{ROOT}/audio/vo/{l['id']}.mp3", f"{ROOT}/audio/vo/{l['id']}.wav"
-    if l["id"] in SLOW:
-        phrase, rate = SLOW[l["id"]]
-        i = chars.index(phrase); a, b = st[i], en[i+len(phrase)-1]
-        run("ffmpeg","-y","-i",src,"-filter_complex",
-            f"[0]asplit=3[x][y][z];[x]atrim=0:{a},asetpts=N/SR/TB[p];[y]atrim={a}:{b},asetpts=N/SR/TB,atempo={rate}[q];"
-            f"[z]atrim={b},asetpts=N/SR/TB[r];[p][q][r]concat=n=3:v=0:a=1[o]","-map","[o]","-ar",str(SR),"-ac","1",wav)
-        extra = (b-a)/rate - (b-a)
-        remap = lambda t: t if t <= a else (a+(t-a)/rate if t <= b else t+extra)
-        st, en = [remap(t) for t in st], [remap(t) for t in en]
-    else:
-        k = l.get("tempo", 1.0)
-        run("ffmpeg","-y","-i",src,"-af",f"atempo={k}","-ar",str(SR),"-ac","1",wav)
-        st, en = [t/k for t in st], [t/k for t in en]
-    d = probe(wav); end = l["start"] + d
-    nxt = cfg["lines"][n+1]["start"] if n+1 < len(cfg["lines"]) else DUR - 1
-    assert end <= nxt + 0.02, f"{l['id']} bertindih: tamat {end:.2f} > {nxt}"
-    # perkataan dengan masa; ejaan TTS dipetakan semula ke ejaan asal
-    spoken = [(m.group(), st[m.start()]+l["start"], en[m.end()-1]+l["start"]) for m in re.finditer(r"\S+", chars)]
-    disp = l.get("sub", l["text"]).split()
-    if len(disp) == len(spoken):
-        words = [[w, s, e] for w, (_, s, e) in zip(disp, spoken)]
-    else:  # "sembilan sembilan sembilan" -> "999"
-        k = len(spoken) - len(disp); i = disp.index("999.")
-        merged = spoken[:i] + [("999.", spoken[i][1], spoken[i+k][2])] + spoken[i+k+1:]
-        words = [[w, s, e] for w, (_, s, e) in zip(disp, merged)]
-    lines.append({"id": l["id"], "scene": l["scene"], "start": l["start"], "end": round(end, 3), "words": words})
+    st, en = al["character_start_times_seconds"], al["character_end_times_seconds"]
+    clean = re.sub(r"\[[^\]]*\]", lambda m: " "*len(m.group()), chars)
+    return [(m.group(), st[m.start()], en[m.end()-1]) for m in re.finditer(r"\S+", clean)]
+
+from gen_vo_common import spoken
+lines, inputs, filters = [], [], []
+cache, pos = {}, {}
+cfg_lines = cfg["lines"]
+for n, l in enumerate(cfg_lines):
+    sc = l["scene"]
+    if sc not in cache: cache[sc], pos[sc] = scene_words(sc), 0
+    words_all = cache[sc]; i = pos[sc]; k = len(spoken(l["text"]).split()); pos[sc] = i + k
+    seg = words_all[i:i+k]; assert len(seg) == k, l["id"]
+    lo = (words_all[i-1][2] + seg[0][1]) / 2 if i else 0.0
+    hi = (seg[-1][2] + words_all[i+k][1]) / 2 if i+k < len(words_all) else probe(f"{ROOT}/audio/vo/s{sc:02}.mp3")
+    a, b = max(lo, seg[0][1]-0.12), min(hi, seg[-1][2]+0.28)
+    wav = f"{ROOT}/audio/vo/{l['id']}.wav"
+    fade = f"afade=t=in:d=0.015,afade=t=out:st={b-a-0.04:.3f}:d=0.04"
+    run("ffmpeg","-y","-i",f"{ROOT}/audio/vo/s{sc:02}.mp3","-af",f"atrim={a}:{b},asetpts=N/SR/TB,{fade}","-ar",str(SR),"-ac","1",wav)
+    rel = [(w, s-a, e-a) for w, s, e in seg]
+    phrase, rate = SLOW; txt = " ".join(w for w, _, _ in rel)
+    if l["id"] == "02b" and phrase in txt:
+        first = txt[:txt.index(phrase)].count(" "); p0, p1 = rel[first][1], rel[first+1][2]
+        tmp = wav + ".slow.wav"
+        run("ffmpeg","-y","-i",wav,"-filter_complex",
+            f"[0]asplit=3[x][y][z];[x]atrim=0:{p0},asetpts=N/SR/TB[p];[y]atrim={p0}:{p1},asetpts=N/SR/TB,atempo={rate}[q];"
+            f"[z]atrim={p1},asetpts=N/SR/TB[r];[p][q][r]concat=n=3:v=0:a=1[o]","-map","[o]",tmp)
+        os.replace(tmp, wav)
+        extra = (p1-p0)/rate - (p1-p0)
+        remap = lambda t: t if t <= p0 else (p0+(t-p0)/rate if t <= p1 else t+extra)
+        rel = [(w, remap(s), remap(e)) for w, s, e in rel]
+    d = probe(wav); start = out_t(l["start"])
+    # jika baris sebelumnya masih bercakap, mula sejurus selepasnya
+    if lines: start = max(start, out_t(lines[-1]["end"]) + 0.18)
+    end = start + d; assert end <= DUR - 0.8, f"{l['id']} tamat lewat: {end:.2f}"
+    words = [[w, board_t(start + s), board_t(start + e)] for w, (_, s, e) in zip(l["text"].split(), rel)]
+    lines.append({"id": l["id"], "scene": sc, "start": board_t(start), "end": round(board_t(end), 3), "words": words})
     inputs += ["-i", wav]
-    filters.append(f"[{n}]adelay={int(l['start']*1000)}:all=1[a{n}]")
+    filters.append(f"[{n}]adelay={int(start*1000)}:all=1[a{n}]")
 
 N = len(lines)
 mix = ";".join(filters) + ";" + "".join(f"[a{i}]" for i in range(N)) + f"amix=inputs={N}:normalize=0:duration=longest,apad,atrim=0:{DUR}"
 raw = f"{ROOT}/audio/vo_raw.wav"
-run("ffmpeg","-y",*inputs,"-filter_complex",mix+",highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=150:makeup=1[o]","-map","[o]","-ar",str(SR),"-ac","1",raw)
+run("ffmpeg","-y",*inputs,"-filter_complex",mix+",highpass=f=70,acompressor=threshold=-18dB:ratio=1.8:attack=12:release=220[o]","-map","[o]","-ar",str(SR),"-ac","1",raw)
 # gandaan + had puncak (oversample 4x untuk true peak), diulang sehingga -14 LUFS
 gain = 0.0
 for _ in range(6):
@@ -86,7 +96,7 @@ for L in lines:
     for p in chunks(L["words"]):
         cues.append({"s": p[0][1], "e": p[-1][2], "text": " ".join(w[0] for w in p), "scene": L["scene"]})
 for i, c in enumerate(cues):
-    nxt = cues[i+1]["s"] if i+1 < len(cues) else DUR
+    nxt = cues[i+1]["s"] if i+1 < len(cues) else 180.0
     c["s"] = round(max(0, c["s"] - 0.06), 3); c["e"] = round(min(nxt - 0.07, c["e"] + 0.35), 3)
 
 def ts(t):
@@ -98,8 +108,8 @@ def two(t):
     return [" ".join(w[:best]), " ".join(w[best:])]
 for c in cues: c["lines"] = two(c["text"])
 base = f"{OUT}/terapi-tok-wan-bentong-langkah-pertama"
-open(base + ".srt", "w", encoding="utf-8").write("".join(f"{i}\n{ts(c['s'])} --> {ts(c['e'])}\n" + "\n".join(c["lines"]) + "\n\n" for i, c in enumerate(cues, 1)))
-open(base + "-skrip-vo.txt", "w", encoding="utf-8").write("\n\n".join(" ".join(l["text"] for l in cfg["lines"] if l["scene"] == s) for s in range(1, 12)) + "\n")
+open(base + ".srt", "w", encoding="utf-8").write("".join(f"{i}\n{ts(out_t(c['s']))} --> {ts(out_t(c['e']))}\n" + "\n".join(c["lines"]) + "\n\n" for i, c in enumerate(cues, 1)))
+open(base + "-skrip-vo.txt", "w", encoding="utf-8").write("\n\n".join(" ".join(l["text"] for l in cfg["lines"] if l["scene"] == s) for s in sorted({l["scene"] for l in cfg["lines"]})) + "\n")
 open(f"{ROOT}/src/cues.js", "w", encoding="utf-8").write("window.CUES=" + json.dumps({"lines": {l["id"]: l for l in lines}, "subs": cues}, ensure_ascii=False) + ";\n")
-for l in lines: print(l["id"], l["start"], "->", l["end"])
+for l in lines: print(l["id"], round(out_t(l["start"]),2), "->", round(out_t(l["end"]),2), "rancangan", out_t(next(x["start"] for x in cfg_lines if x["id"]==l["id"])))
 print("subs", len(cues), "max line", max(len(x) for c in cues for x in c["lines"]))

@@ -1,4 +1,4 @@
-// 11 babak mengikut papan cerita. Masa dalam saat mutlak.
+// Babak mengikut papan cerita (indeks 2 = babak 03, dibuang). Masa dalam saat mutlak.
 const SCENES=[[0,10],[10,25],[25,41],[41,56],[56,78],[78,102],[102,120],[120,133],[133,149],[149,165],[165,180]];
 
 /* ---------- latar ---------- */
@@ -83,24 +83,6 @@ function s2(t){const tFas=CUES.lines['02b'].start-.1,tCalf=W('02b','tapi')-.05;
  h+=card(t,10.4,['Lama berdiri,','sakit datang balik'],{y:265,size:68,w:900,accent:C.yellow,end:calf});
  h+=card(t,calf,['Betis pun rasa ketat'],{y:290,size:62,w:900,accent:C.orange});
  return h+chipIlus(true);}
-
-/* ---------- 03: bila jangan urut ---------- */
-function s3(t){
- if(t>=36){let h=R(0,0,1080,1920,C.red);const k=back(prog(t,36,.4));
-  h+=g(P('M0 -150 L165 135 L-165 135Z','#fff')+R(-16,-55,32,110,C.red,14)+Ci(0,93,21,C.red),`transform="translate(508 500) scale(${k})"`);
-  h+=T(508,765,'Sesak nafas',92,{w:900})+T(508,875,'atau sakit dada?',80,{w:900});
-  h+=card(t,36.5,['Hubungi 999'],{y:950,size:130,bg:'#fff',fg:C.red,w:900});return h;}
- let h=R(0,0,1080,1920,'#EFE9E4')+R(0,0,1080,185,C.red);
- h+=calfBack(330,560,{fill:C.skin})+calfBack(690,560,{w:1.42,fill:'#C97A62'});
- h+=El(690,840,135,200,'#D7372F',`opacity="${.2+.06*Math.sin(t*3)}" filter="url(#soft)"`);
- h+=S('M545 1000 L570 1000',C.navy,4,'opacity="0"')+line('M575 700 C520 800 520 920 575 1010',ease(t,W('03a','bengkak')-.3,.7),10,C.red)+line('M808 700 C866 800 866 920 808 1010',ease(t,W('03a','bengkak')-.3,.7),10,C.red);
- h+=card(t,W('03a','sebelah')-.3,['Betis sakit dan','bengkak sebelah'],{y:280,size:66,bg:C.navy,w:900,end:W('03a','jangan')-.05});
- h+=card(t,25.3,['Sebelum urut, tengok dulu'],{y:300,size:56,bg:C.navy,end:W('03a','sebelah')-.3});
- h+=card(t,W('03a','panas')-.1,['Panas atau kemerahan?'],{y:1345,size:44,bg:'#fff',fg:C.red,end:W('03a','dapatkan')});
- h+=card(t,W('03a','jangan')-.05,['Jangan urut'],{y:270,size:100,bg:C.red,w:900});
- h+=card(t,W('03a','dapatkan')-.1,['Dapatkan pemeriksaan segera'],{y:450,size:50,bg:'#fff',fg:C.red,w:900});
- h+=card(t,W('03a','dapatkan')+.4,['Betis sakit & bengkak sebelah'],{y:1345,size:40,bg:C.navy});
- return h+g(chipIlus(true),'transform="translate(0 0)"');}
 
 /* ---------- 04: ubah rutin ---------- */
 function shoeDiagram(t){let h=R(0,0,1080,1920,C.cream);
@@ -346,7 +328,7 @@ function s11(t){
  return h;}
 
 /* ---------- pemacu ---------- */
-const FN=[s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11];
+const FN=[s1,s2,null,s4,s5,s6,s7,s8,s9,s10,s11];
 const PUSH=[0,1,6,7]; // zum perlahan hanya pada babak bukan demonstrasi
 function frame(t){let i=SCENES.findIndex(s=>t>=s[0]&&t<s[1]);if(i<0)i=10;const[a,b]=SCENES[i];
  let art=FN[i](t);
@@ -356,7 +338,8 @@ function frame(t){let i=SCENES.findIndex(s=>t>=s[0]&&t<s[1]);if(i<0)i=10;const[a
  // sapuan garis kuning pada setiap potongan
  let wipe='';if(i>0&&t<a+.3){const p=(t-a)/.3;wipe=R(-20+p*1120,0,26*(1-p),1920,C.yellow);}
  return DEFS+R(0,0,1080,1920,C.navy)+art+wipe+subtitle(t);}
-window.seek=t=>{document.getElementById('s').innerHTML=frame(t);};
+// babak 03 dibuang: masa video -> masa papan cerita
+const CUT=[25,41];window.seek=v=>{const t=v<CUT[0]?v:v+(CUT[1]-CUT[0]);document.getElementById('s').innerHTML=frame(t);};
 window.ready=(async()=>{await Promise.all([400,600,700,800,900].map(w=>document.fonts.load(w+' 40px T')));await document.fonts.ready;
  await Promise.all(['../assets/logo.jpg','../assets/signboard-bentong.jpg'].map(u=>{const i=new Image();i.src=u;return i.decode();}));return true;})();
-if(!navigator.webdriver){window.ready.then(()=>{const q=+new URLSearchParams(location.search).get('t')||0;const t0=performance.now()-q*1000;const loop=()=>{seek(((performance.now()-t0)/1000)%180);requestAnimationFrame(loop)};loop();});}
+if(!navigator.webdriver){window.ready.then(()=>{const q=+new URLSearchParams(location.search).get('t')||0;const t0=performance.now()-q*1000;const loop=()=>{seek(((performance.now()-t0)/1000)%164);requestAnimationFrame(loop)};loop();});}

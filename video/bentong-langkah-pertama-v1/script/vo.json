@@ -1,7 +1,7 @@
 {
- "voice_id": "T2pTFYGMhHg1r1W2eqA1",
- "voice_name": "IDZUAN MORNING VOICE (suara klon pemilik akaun)",
- "model": "eleven_multilingual_v2",
+ "voice_id": "pNilQPggr0r1KTNZIdvl",
+ "voice_name": "SUARA IDZUAN 1 (suara klon pemilik akaun)",
+ "model": "eleven_v3",
  "lines": [
   {
    "id": "01a",
@@ -23,21 +23,6 @@
    "start": 16.6,
    "limit": 24.9,
    "text": "Sakit bawah tumit macam ni boleh jadi tanda plantar fasciitis. Tapi sakit betis pula boleh ada punca lain."
-  },
-  {
-   "id": "03a",
-   "scene": 3,
-   "start": 25.25,
-   "limit": 35.75,
-   "text": "Sebelum urut, tengok dulu. Kalau sebelah betis sakit dan bengkak, terutama kalau terasa panas atau kemerahan, jangan urut. Dapatkan pemeriksaan segera."
-  },
-  {
-   "id": "03b",
-   "scene": 3,
-   "start": 36.0,
-   "limit": 40.9,
-   "text": "Kalau sesak nafas atau sakit dada, terus telefon sembilan sembilan sembilan.",
-   "sub": "Kalau sesak nafas atau sakit dada, terus telefon 999."
   },
   {
    "id": "04a",
@@ -193,5 +178,21 @@
    "limit": 178.8,
    "text": "Nak tanya tentang sesi di Bentong? WhatsApp kami. Taip saja, “Salam, saya nak tanya pasal sakit tumit.” Kalau betis yang lenguh, beritahu kami juga."
   }
- ]
+ ],
+ "cut": [
+  25,
+  41
+ ],
+ "tone": {
+  "1": "[warm, conversational]",
+  "2": "[warm, explaining]",
+  "4": "[friendly, helpful]",
+  "5": "[calm, gentle]",
+  "6": "[calm, gentle]",
+  "7": "[serious, caring]",
+  "8": "[warm, welcoming]",
+  "9": "[friendly, explaining]",
+  "10": "[friendly, explaining]",
+  "11": "[cheerful, inviting]"
+ }
 }
