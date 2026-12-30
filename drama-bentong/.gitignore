@@ -1,0 +1,6 @@
+assets/
+audio/
+output/
+work/
+project.json
+__pycache__/
