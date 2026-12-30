@@ -7,7 +7,7 @@ FACES = {
  "perawat":  {"mouth": (473, 485, 56), "curve": 6},
  "pembantu": {"mouth": (484, 458, 45), "curve": 24},
 }
-ST1, ST4 = "babak/Babak_01_Razak_Dan_Hakim", "babak/Babak_04_Rumah_Hakim_Ana"
+ST1, ST4 = "babak/Babak_01_Razak_Dan_Hakim", "babak/Babak_04_Rumah_Hakim_Ana_telefon"
 KAUNTER, TUNGGU = "latar/Latar_Kaunter_Bentong", "latar/Latar_Ruang_Menunggu_Bentong"
 BILIK = "latar/Latar_Bilik_Rawatan_3_Bentong"
 BG = {"jalan": (ST1, (0.0, 0.0, 0.27, 0.7)), "jalan2": (ST1, (0.72, 0.05, 1.0, 0.75)),
