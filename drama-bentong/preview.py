@@ -6,7 +6,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 import build, rig
 
-W, H, FPS, END = 1920, 1080, 30, 28.0
+W, H, FPS = 1920, 1080, 30
+END = 28.0
 ease = build.ease
 
 @lru_cache(maxsize=1)

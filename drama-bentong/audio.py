@@ -33,7 +33,7 @@ def sfx():
         f = np.minimum(1, np.minimum(np.arange(n), n - np.arange(n)) / (SR * 0.8))
         add(m, a, amb * f, db(g))
     for t in (2.1, 3.0, 6.4, 14.9, 26.0, 33.0, 38.6): add(m, t, chirp(), db(-34)); add(m, t + 0.17, chirp(), db(-37))
-    for a, b in [(0.6, 7.0), (75.2, 77.0), (91.2, 94.5), (160.2, 163.0), (168.2, 171.0)]:  # langkah
+    for a, b in [(0.6, 7.0), (75.2, 77.0), (91.2, 94.5), (160.2, 163.0)]:  # langkah
         for t in np.arange(a, b, 0.51): add(m, t, step_sound(), db(-24))
     for t in (75.0, 100.0, 160.0): add(m, t, click(), db(-22))  # pintu
     return m

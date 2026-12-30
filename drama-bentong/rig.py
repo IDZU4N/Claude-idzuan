@@ -27,6 +27,29 @@ RIG = {
     legL=[(5,525),(112,540),(122,790),(150,975),(0,975),(0,700)], hipL=(75,550),
     legR=[(112,540),(218,535),(215,720),(190,800),(260,975),(122,930),(122,790)], hipR=(165,550), waist=545, knee=765,
     mouth=(161,171,18,3), eyes=[(126,122,11,7),(181,117,11,7)], brows=[(126,104),(183,99)]),
+ "ana_a": dict(clean=False,
+    head=[(82,0),(221,0),(216,110),(189,157),(141,157),(90,110)], neck=(165,150),
+    armL=[(46,237),(64,335),(56,475),(55,592),(5,592),(0,505),(13,312)], shL=(50,248), elbL=(28,408),
+    armR=[(243,237),(276,312),(298,510),(288,592),(240,592),(240,515),(252,344)], shR=(247,248), elbR=(272,408),
+    legL=[(55,932),(150,932),(150,978),(55,978)], hipL=(100,932),
+    legR=[(150,932),(230,932),(230,978),(150,978)], hipR=(190,932), waist=932, knee=945,
+    mouth=(161,112,17,5), eyes=[(147,66,9,5),(185,69,9,5)], brows=[(147,54),(186,56)]),
+ "perawat_a": dict(clean=False,
+    head=[(109,0),(226,0),(226,120),(194,155),(146,155),(109,120)], neck=(170,150),
+    legL=[(50,540),(170,540),(170,600),(136,972),(37,972),(55,707)], hipL=(110,560),
+    legR=[(170,540),(283,540),(285,707),(292,972),(194,972),(170,600)], hipR=(230,560), waist=565, knee=728,
+    mouth=(169,127,18,4), eyes=[(145,85,9,5),(190,85,9,5)], brows=[(145,73),(190,73)]),
+ "perawat_b": dict(clean=False,
+    head=[(93,0),(216,0),(214,120),(189,155),(136,155),(104,120)], neck=(165,152),
+    armR=[(250,272),(300,300),(375,216),(468,224),(462,282),(378,308),(266,372)], shR=(268,315), elbR=(280,348),
+    legL=[(23,432),(140,432),(140,972),(0,972)], hipL=(90,440),
+    legR=[(140,432),(280,432),(280,972),(140,972)], hipR=(215,440), waist=432, knee=720,
+    mouth=(180,123,17,4), eyes=[(155,79,9,5),(194,75,9,5)], brows=[(155,66),(194,63)]),
+ "pembantu_a": dict(clean=False,
+    head=[(77,0),(194,0),(203,160),(157,162),(141,152),(125,152),(88,162)], neck=(135,152),
+    legL=[(45,554),(144,554),(144,972),(70,972)], hipL=(105,556),
+    legR=[(144,554),(232,554),(210,972),(144,972)], hipR=(178,556), waist=556, knee=727,
+    mouth=(132,125,17,8), eyes=[(107,84,10,5),(149,80,10,5)], brows=[(106,71),(150,66)]),
 }
 
 def warp(img, mouth=None, o=0.0, eyes=(), blink=False, brows=(), brow=0.0, sad=0.0, gaze=0.0):
@@ -85,6 +108,8 @@ def parts(name):
     c = np.array(base).astype(int)            # buang cebisan latar biru muda di celah lengan/kaki
     alpha[(c[..., 2] > 225) & (c[..., 1] > 215) & (c[..., 2] - c[..., 0] > 9) & (c[..., 0] > 180)
           & (np.arange(H)[:, None] > PAD + r["neck"][1])] = 0
+    if not r.get("clean", True):              # pakaian biru/putih: jangan kikis mengikut warna
+        alpha_keep = alpha.copy()
     # semua cebisan latar biru pucat di bawah leher (baju/seluar tiada warna ini; butang putih neutral)
     pale = (c[..., :3].min(2) > 112) & (c[..., 2] - c[..., 0] >= 6) & (np.arange(H)[:, None] > PAD + r["neck"][1])
     alpha[pale] = 0
@@ -94,6 +119,8 @@ def parts(name):
         near = clear.copy()
         near[1:] |= clear[:-1]; near[:-1] |= clear[1:]; near[:, 1:] |= clear[:, :-1]; near[:, :-1] |= clear[:, 1:]
         alpha[near & grey] = 0
+    if not r.get("clean", True):
+        alpha = alpha_keep
     taken = np.zeros_like(alpha, bool); out = {}
     def layer(mask):
         l = base.copy(); l.putalpha(Image.fromarray(np.where(mask, alpha, 0).astype(np.uint8))); return l

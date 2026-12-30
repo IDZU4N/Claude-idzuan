@@ -6,7 +6,7 @@ for key, f in NAMES.items():
     im = Image.open(f"assets/watak/Watak_{f}.png").convert("RGB")
     a = np.asarray(im).astype(int)
     bg = np.median(a[:15, :15].reshape(-1, 3), axis=0)
-    near = (np.abs(a - bg).sum(2) < 26)
+    near = (np.abs(a - bg).sum(2) < (11 if key == "perawat" else 26))   # baju putih
     m = Image.fromarray((near * 255).astype(np.uint8), "L").copy()
     w, h = m.size
     for x in range(0, w, 8):
@@ -25,7 +25,7 @@ for key, f in NAMES.items():
         if len(xs) == 0: break
         ImageDraw.floodfill(hole, (int(xs[0]), int(ys[0])), 100)
         arr = np.asarray(hole); comp = arr == 100
-        if comp.sum() > 700: al[comp] = 0
+        if comp.sum() > (2500 if key == "perawat" else 700): al[comp] = 0
         hole = Image.fromarray(np.where(comp, 0, arr).astype(np.uint8), "L").copy()
     yy = np.arange(a.shape[0])[:, None] > a.shape[0] * 0.90
     shadow = yy & (a[:, :, 2] > 190) & (a[:, :, 2] - a[:, :, 0] > 14) & (a[:, :, 0] > 160)
