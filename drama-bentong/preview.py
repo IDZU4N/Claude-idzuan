@@ -143,7 +143,7 @@ BROWS = {"hakim": [(252, 225), (420, 218)], "razak": [(318, 305), (503, 305)]}
 def cached_face(who, o, b):
     mx, my, hw = FACES[who]["mouth"]
     return rig.warp(build.load(f"work/{who}_head.png"), (mx, my, hw, FACES[who]["curve"]), o * 0.75, FACES_EYES[who], b,
-                    BROWS[who], 0, 0.7 if who == "razak" else 0.15)
+                    BROWS[who], 0, 0.7 if who == "razak" else 0.15, 0.0, rig.LIPS["cu_" + who])
 
 def camera(fr, cx, cy, z):
     cw, ch = W / z, H / z

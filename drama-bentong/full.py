@@ -39,7 +39,7 @@ def puppet(name, t):
         o = talk(who, t)
         mx, my, hw = f["mouth"]
         crop = rig.warp(crop, (mx - x0, my - y0, hw, f["curve"]), o * 0.8,
-                        [], False)      # tiada kelipan pada gambar rata: ia merosakkan mata (kelip di syot dekat & rig)
+                        [], False, lips=[(x - x0, y - y0) for x, y in rig.LIPS[key]] if (key := f"{name.split('/')[1][:8]}_{who}") in rig.LIPS else None)      # tiada kelipan pada gambar rata: ia merosakkan mata (kelip di syot dekat & rig)
         # kepala: angguk/senget; pendengar mengangguk ringan
         if spk == WHO[who]: ang = 2.2 * math.sin(t * 3.1) * (0.4 + o)
         else: ang = 1.6 * max(0, math.sin(t * 2.3 + cx)) if spk else 0.6 * math.sin(t * 1.1 + cx)
@@ -69,7 +69,7 @@ CU_EYES = {"hakim": preview.FACES_EYES["hakim"], "razak": preview.FACES_EYES["ra
 @lru_cache(maxsize=128)
 def cu_face(who, o, b):
     mx, my, hw = FACES[who]["mouth"]
-    return rig.warp(build.load(f"work/{who}_head.png"), (mx, my, hw, FACES[who]["curve"]), o * 0.75, CU_EYES[who], b)
+    return rig.warp(build.load(f"work/{who}_head.png"), (mx, my, hw, FACES[who]["curve"]), o * 0.75, CU_EYES[who], b, lips=rig.LIPS.get("cu_" + who))
 
 def closeup(s, t, p):
     who = s["who"]; bg = build.soft_bg(s["bg"], s["box"])
@@ -164,7 +164,7 @@ if __name__ == "__main__":
     jobs = [(a, min(a + step, N), f"work/full{a:05d}.mp4") for a in range(0, N, step)]
     with Pool(os.cpu_count()) as pool: pool.map(segment, jobs, chunksize=1)
     open("work/full.txt", "w").write("".join(f"file '{os.path.basename(j[2])}'\n" for j in jobs))
-    out = "output/drama_bentong_animasi_v02.mp4"
+    out = "output/drama_bentong_animasi_v03.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "work/full.txt", "-i", "work/mix.wav",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", str(DUR), "-movflags", "+faststart", out], check=True)
     print(out)

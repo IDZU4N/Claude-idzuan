@@ -52,7 +52,49 @@ RIG = {
     mouth=(132,125,17,8), eyes=[(107,84,10,5),(149,80,10,5)], brows=[(106,71),(150,66)]),
 }
 
-def warp(img, mouth=None, o=0.0, eyes=(), blink=False, brows=(), brow=0.0, sad=0.0, gaze=0.0):
+# garis bukaan mulut yang dijejak dari sudut ke sudut (koordinat imej asal)
+LIPS = {
+ "cu_hakim": [(304,416),(315,424),(330,428),(348,427),(366,422),(387,418),(409,410)],
+ "cu_razak": [(330,522),(349,524),(367,525),(385,527),(397,529),(409,527),(427,527),(445,529),(466,527)],
+ "hakim_a": [(143,128.2),(147.2,131.4),(154.4,132.6),(162.8,131.6),(171.2,129.8),(179.6,126.8)],
+ "hakim_b": [(199.2,123.8),(204.2,128.4),(211.4,130.2),(221,131),(232.4,129.4)],
+ "razak_a": [(132.8,164.6),(140,163.8),(149.6,164.6),(155.6,165),(162.8,164.6),(171.2,164.3),(177.8,164.6)],
+ "razak_b": [(140,174.6),(149,172.4),(157.4,171.8),(165.8,170.6),(174.2,169.4),(182,167.8)],
+ "Babak_03_hakim": [(1088,302),(1095,303),(1101,300),(1108,294.5),(1115,290),(1124,280)],
+ "Babak_03_razak": [(472.3,385.8),(477.3,383),(483,379.6),(488.8,377.2),(493.6,374)],
+ "Babak_04_hakim": [(614.4,253),(624,251.4),(633.6,248.8),(643.2,245.4),(650.4,242)],
+ "Babak_06_hakim": [(945,434.5),(950,434.8),(956,434.5),(961,433),(965.5,430.5)],
+}
+
+def open_lips(img, pts, o, depth=0.11):
+    """Turunkan bibir bawah & dagu sedikit mengikut garis bibir; bentuk kanta, tirus di sudut."""
+    px = np.array([p[0] for p in pts], float); py = np.array([p[1] for p in pts], float)
+    wd = px[-1] - px[0]
+    x0, x1 = max(int(px[0] - 4), 0), min(int(px[-1] + 5), img.width)
+    y0, y1 = max(int(py.min() - 4), 0), min(int(py.max() + wd * 0.75), img.height)
+    S = 4; box = img.crop((x0, y0, x1, y1))
+    src = np.array(box.resize((box.width * S, box.height * S), Image.BICUBIC)).astype(np.float32)
+    H, W = src.shape[:2]
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    X = x0 + (xx + .5) / S; Y = y0 + (yy + .5) / S
+    top = np.interp(X, px, py)
+    u = np.clip((X - px[0]) / wd * 2 - 1, -1, 1)
+    d = o * depth * wd * (1 - u * u)
+    rel = Y - top
+    fall = np.clip((wd * 0.62 - rel) / (wd * 0.34), 0, 1); fall = fall * fall * (3 - 2 * fall)
+    back = np.where(rel > 0, np.minimum(d * fall, rel), 0) * S
+    sy = np.clip(yy - back, 0, H - 1); lo = sy.astype(int); f = (sy - lo)[..., None]
+    xi = xx.astype(int)
+    out = src[lo, xi] * (1 - f) + src[np.minimum(lo + 1, H - 1), xi] * f
+    edge = 1.0 / S + wd * 0.006
+    cover = np.clip(rel / edge, 0, 1) * np.clip((d - rel) / edge, 0, 1)
+    depth_in = np.clip(rel / np.maximum(d, 1e-3), 0, 1)[..., None]     # atas lebih gelap, bawah lidah
+    inner = np.array((62, 24, 24), np.float32) * (1 - depth_in) + np.array((128, 60, 58), np.float32) * depth_in
+    out[..., :3] = out[..., :3] * (1 - cover[..., None]) + inner * cover[..., None]
+    patch = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), img.mode).resize(box.size, Image.LANCZOS)
+    res = img.copy(); res.paste(patch, (x0, y0)); return res
+
+def warp(img, mouth=None, o=0.0, eyes=(), blink=False, brows=(), brow=0.0, sad=0.0, gaze=0.0, lips=None):
     """Ubah piksel wajah sedia ada (tiada lukisan wajah baharu): mulut, kelopak mata, kening."""
     src = np.array(img).astype(np.float32); H, W = src.shape[:2]
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); sy = yy.copy(); shade = np.zeros((H, W), np.float32)
@@ -65,13 +107,10 @@ def warp(img, mouth=None, o=0.0, eyes=(), blink=False, brows=(), brow=0.0, sad=0
         for bx, by in brows:
             ix = bx + (r * 0.55 if bx < cxm else -r * 0.55)
             sy += sad * mouth[2] * 0.3 * np.exp(-(((xx - ix) / r) ** 2 + ((yy - by) / (r * 0.7)) ** 2))
-        mx, my, hw, curve = mouth
-        for ex in (mx - hw, mx + hw):
-            sy -= sad * mouth[2] * 0.3 * np.exp(-(((xx - ex) / r) ** 2 + ((yy - my + curve) / (r * 0.8)) ** 2))
     if gaze:                                  # anak mata bergerak kiri/kanan
         for ex, ey, rx, ry in eyes:
             sx -= gaze * rx * 0.33 * np.exp(-(((xx - ex) / (rx * 0.55)) ** 4 + ((yy - ey) / (ry * 0.8)) ** 4))
-    if o > 0 and mouth:
+    if o > 0 and mouth and not lips:
         mx, my, hw, curve = mouth; amp = o * hw * 0.34
         u = (xx - mx) / hw; d = amp * np.clip(1 - u * u, 0, 1) ** 1.3
         rel = yy - (my - curve * u * u)
@@ -94,7 +133,8 @@ def warp(img, mouth=None, o=0.0, eyes=(), blink=False, brows=(), brow=0.0, sad=0
     xi = np.clip(np.round(sx), 0, W - 1).astype(int)
     out = src[lo, xi] * (1 - f) + src[np.minimum(lo + 1, H - 1), xi] * f
     out[..., :3] = out[..., :3] * (1 - shade[..., None]) + np.array((70, 32, 30), np.float32) * shade[..., None]
-    return Image.fromarray(out.astype(np.uint8), "RGBA")
+    res = Image.fromarray(out.astype(np.uint8), "RGBA")
+    return open_lips(res, lips, o) if lips and o > 0 else res
 
 def _mask(size, poly):
     m = Image.new("L", size, 0); ImageDraw.Draw(m).polygon(poly, fill=255); return m
@@ -204,7 +244,8 @@ def figure(name, o=0.0, blink=False, brow=0.0, head=0.0, lean=0.0, armL=0.0, arm
         box = hd.getbbox(); crop = hd.crop(box); ox, oy = box[0] - PAD, box[1] - PAD
         mx, my, hw, curve = r["mouth"]
         crop = warp(crop, (mx - ox, my - oy, hw, curve), o, [(x - ox, y - oy, a, b) for x, y, a, b in r["eyes"]],
-                    blink, [(x - ox, y - oy) for x, y in r["brows"]], brow, sad, gaze)
+                    blink, [(x - ox, y - oy) for x, y in r["brows"]], brow, sad, gaze,
+                    [(x - ox, y - oy) for x, y in LIPS[name]] if name in LIPS else None)
         hd = hd.copy(); hd.paste(crop, box[:2])
     upper.alpha_composite(_rot(hd, head, r["neck"]))
     hand = None
