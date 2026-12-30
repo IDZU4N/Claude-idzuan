@@ -1,5 +1,5 @@
 """Campuran audio: dialog + petikan lagu (ducking) + SFX ringkas yang dijana dengan kod."""
-import glob, subprocess, json, re, wave
+import glob, subprocess, json, os, re, wave
 import numpy as np
 SR, DUR = 48000, 180
 SONG_START = 116.8   # 180s terakhir lagu, jadi penghujungnya ialah penghujung asal
@@ -69,11 +69,19 @@ def mix(lines, out):
     g = db(-25) + (db(-37) - db(-25)) * duck
     g = np.where(t > 171, db(-21), g)                       # kad penutup: naik sedikit
     g = g * np.clip(t / 2.0, 0, 1) * np.clip((DUR - t) / 2.5, 0, 1) / rms
-    total = voice + music * g[:, None].astype(np.float32) + sfx()
+    bed = music * g[:, None].astype(np.float32)
+    fx = sfx()
+    total = voice + bed + fx
     save(out, total)
     if all(l["audio"] is not None for l in lines):   # sasaran -16 LUFS, puncak <= -1 dBTP
         i, _ = lufs(out); total = total * db(-16 - i)
-        lim = db(-2.0)
-        total = np.where(np.abs(total) > lim*0.8, np.sign(total) * (lim*0.8 + lim*0.2*np.tanh((np.abs(total)-lim*0.8)/(lim*0.2))), total)
-        save(out, total)
+        save(out, total * db(-6))   # ruang kepala sebelum pengehad puncak sebenar
+        tmp = out + ".lim.wav"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-af",
+                        "volume=6dB,aresample=192000,alimiter=limit=0.708:level=false:attack=2:release=60,aresample=48000",
+                        "-c:a", "pcm_s16le", tmp], check=True)
+        os.replace(tmp, out)
+        # trek berasingan (aras campuran, sebelum pengehad) untuk disunting
+        for name, x in (("dialog", voice), ("muzik", bed), ("sfx", fx)):
+            save(f"output/trek_{name}.wav", x * db(-16 - i))
     print("audio LUFS, puncak dBTP:", lufs(out))
