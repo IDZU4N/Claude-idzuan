@@ -2,6 +2,7 @@
 from functools import lru_cache
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from visemes import Mouth
 
 PAD = 260
 RIG = {
@@ -66,7 +67,7 @@ LIPS = {
  "Babak_06_hakim": [(945,434.5),(950,434.8),(956,434.5),(961,433),(965.5,430.5)],
 }
 
-def open_lips(img, pts, o, depth=0.11):
+def open_lips(img, pts, o, depth=0.085):
     """Turunkan bibir bawah & dagu sedikit mengikut garis bibir; bentuk kanta, tirus di sudut."""
     px = np.array([p[0] for p in pts], float); py = np.array([p[1] for p in pts], float)
     wd = px[-1] - px[0]
@@ -78,8 +79,8 @@ def open_lips(img, pts, o, depth=0.11):
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     X = x0 + (xx + .5) / S; Y = y0 + (yy + .5) / S
     top = np.interp(X, px, py)
-    u = np.clip((X - px[0]) / wd * 2 - 1, -1, 1)
-    d = o * depth * wd * (1 - u * u)
+    u = np.clip(((X - px[0]) / wd * 2 - 1) / getattr(o, "span", 1.0), -1, 1)
+    d = float(o) * depth * wd * (1 - u * u)
     rel = Y - top
     fall = np.clip((wd * 0.62 - rel) / (wd * 0.34), 0, 1); fall = fall * fall * (3 - 2 * fall)
     back = np.where(rel > 0, np.minimum(d * fall, rel), 0) * S
@@ -201,6 +202,58 @@ def _bend(l, joint, deg, soft=55):
     out[y0:y1, x0:x1] = src[yi, xi]
     return Image.fromarray(out, "RGBA")
 
+def _fold(l, joint, deg, soft=115):
+    """Bongkok: bahagian atas berputar di pinggang, peralihan licin supaya kain tidak terbelah."""
+    if abs(deg) < 0.05: return l
+    box = l.getbbox()
+    jx, jy = joint[0] + PAD, joint[1] + PAD
+    x0, y0 = max(box[0] - PAD, 0), max(box[1] - PAD, 0)
+    x1, y1 = min(box[2] + PAD, l.width), min(box[3], l.height)
+    yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32); sx, sy = xx, yy
+    for _ in range(10):
+        w = np.clip((jy + soft - sy) / (2 * soft), 0, 1); w = w * w * (3 - 2 * w)
+        a = np.radians(deg) * w; ca, sa = np.cos(a), np.sin(a)
+        nx = jx + ca * (xx - jx) - sa * (yy - jy); ny = jy + sa * (xx - jx) + ca * (yy - jy)
+        sx, sy = (sx + nx) / 2, (sy + ny) / 2
+    src = np.array(l).astype(np.float32); src[..., :3] *= src[..., 3:] / 255          # alpha pra-darab
+    sx = np.clip(sx, 0, l.width - 1.001); sy = np.clip(sy, 0, l.height - 1.001)
+    xi, yi = sx.astype(int), sy.astype(int); fx, fy = (sx - xi)[..., None], (sy - yi)[..., None]
+    v = ((src[yi, xi] * (1 - fx) + src[yi, xi + 1] * fx) * (1 - fy)
+         + (src[yi + 1, xi] * (1 - fx) + src[yi + 1, xi + 1] * fx) * fy)
+    v[..., :3] *= 255 / np.maximum(v[..., 3:], 1)
+    out = np.array(l); out[y0:y1, x0:x1] = np.clip(v + .5, 0, 255).astype(np.uint8)
+    return Image.fromarray(out, "RGBA")
+
+def _trim(l, side):
+    """Buang jalur baju/seluar badan yang terbawa bersama lengan (nampak sebagai garis gelap bila berputar)."""
+    a = np.array(l); y, x = np.ogrid[:l.height, :l.width]; y, x = y - PAD, x - PAD
+    if side == "L":
+        edge = np.interp(y, [300, 342, 417, 472, 520, 545, 575, 610], [96, 90, 81, 68, 66, 73, 75, 70])
+        cut = (y > 300) & (x > edge)
+    else:
+        cut = (y > 572) & (x < 286)
+    a[..., 3][cut] = 0
+    return Image.fromarray(a, "RGBA")
+
+def _pose_arm(l, S, E0, G0, E, G, rad=30):
+    """Lengan atas (S→E) dan lengan bawah (E→G) sebagai dua kepingan bertindih bulat di siku.
+    Panjang dipendekkan sepanjang paksi sahaja (kesan lengan menghala ke kamera), tebal kekal."""
+    S, E0, G0, E, G = (np.array(p, float) + PAD for p in (S, E0, G0, E, G))
+    u = (E0 - S) / np.linalg.norm(E0 - S)
+    yy, xx = np.ogrid[:l.height, :l.width]
+    along = (xx - E0[0]) * u[0] + (yy - E0[1]) * u[1]; disc = np.hypot(xx - E0[0], yy - E0[1]) <= rad
+    a = np.array(l)
+    def piece(m, p0, q0, p1, q1):
+        p = a.copy(); p[..., 3] = np.where(m, p[..., 3], 0)
+        v0, v1 = q0 - p0, q1 - p1
+        axis = lambda v: np.column_stack((v / np.linalg.norm(v), np.array((-v[1], v[0])) / np.linalg.norm(v)))
+        k = np.linalg.norm(v1) / np.linalg.norm(v0)
+        A = axis(v0) @ np.diag((1 / k, 1)) @ axis(v1).T; t = p0 - A @ p1
+        return Image.fromarray(p, "RGBA").transform(l.size, Image.AFFINE, (A[0, 0], A[0, 1], t[0], A[1, 0], A[1, 1], t[1]), Image.BICUBIC)
+    out = piece((along <= 0) | disc, S, E0, S, E)
+    out.alpha_composite(piece((along > 0) | disc, E0, G0, E, G))
+    return out
+
 def _lift(l, hip, k, widen=1.0):
     """Pendekkan kaki dari pinggul (angkat tapak / duduk)."""
     if k > 0.999 and widen == 1.0: return l
@@ -209,7 +262,7 @@ def _lift(l, hip, k, widen=1.0):
 
 def figure(name, o=0.0, blink=False, brow=0.0, head=0.0, lean=0.0, armL=0.0, armR=0.0,
            legL=0.0, legR=0.0, liftL=0.0, liftR=0.0, sit=0.0, hold=None, foreL=0.0, foreR=0.0,
-           wallet=None, sad=0.0, gaze=0.0):
+           wallet=None, sad=0.0, gaze=0.0, props=None, reach=None):
     """Sudut dalam darjah (+ = lawan jam). lift 0..1 angkat kaki. Pulangkan (imej, y tapak)."""
     r = RIG[name]; p = parts(name); size = p["torso"].size
     canvas = Image.new("RGBA", size)
@@ -237,8 +290,10 @@ def figure(name, o=0.0, blink=False, brow=0.0, head=0.0, lean=0.0, armL=0.0, arm
             seat.alpha_composite(up.crop((int(cx * (scale - 1)), 0, int(cx * (scale - 1)) + size[0], up.height)), (0, cut - up.height))
             l = seat
         canvas.alpha_composite(_rot(l, ang, hip))
-    upper = Image.new("RGBA", size)
-    upper.alpha_composite(p["torso"])
+    pivot = ((r["hipL"][0] + r["hipR"][0]) / 2, r["waist"])
+    canvas.alpha_composite(_shift(p["torso"], 0, drop))
+    canvas = _fold(canvas, (pivot[0], pivot[1] + drop), lean)      # badan & kaki satu kain, tiada sambungan
+    upper = Image.new("RGBA", size)                                 # kepala & lengan ikut bahagian atas
     hd = p["head"]
     if o > 0 or blink or brow or sad or gaze:
         box = hd.getbbox(); crop = hd.crop(box); ox, oy = box[0] - PAD, box[1] - PAD
@@ -257,9 +312,15 @@ def figure(name, o=0.0, blink=False, brow=0.0, head=0.0, lean=0.0, armL=0.0, arm
             arm.alpha_composite(hold, (PAD + 14, PAD + 574))
         if k == "armR" and wallet is not None:
             arm.alpha_composite(wallet, (PAD + 292, PAD + 560))
+        if reach:                # sasaran siku & hujung jari diberi terus (aksi dompet)
+            E, G, G0 = reach[k[-1]]
+            if np.hypot(*np.subtract(E, elbow)) > 40:            # tampalan bahu
+                upper.alpha_composite(_band(arm, 0, PAD + r[sh][1] + 40))
+            upper.alpha_composite(_pose_arm(_trim(arm, k), r[sh], elbow, G0, E, G))
+            continue
         top = _bend(arm, elbow, fore)
         upper.alpha_composite(_rot(top, ang, r[sh]))
-    pivot = ((r["hipL"][0] + r["hipR"][0]) / 2, r["waist"])
+    if props: props(upper)
     canvas.alpha_composite(_shift(_rot(upper, lean, pivot), 0, drop))
     foot = size[1] - PAD - 8
     return canvas, foot

@@ -12,3 +12,5 @@ Aset, dialog (`project.json`), audio dan video tidak disimpan dalam git.
 Edit: dialog, masa, suara dan teks kad dalam `project.json`; syot, kamera dan kedudukan mulut
 dalam `shots.py`; muzik dan bunyi dalam `audio.py` (`SONG_START`).
 Keperluan: Python (numpy, Pillow, requests), ffmpeg, fon Inter.
+
+`visemes.py` pose mulut Hakim/Razak; `money.py` aksi dompet; `python3 mouthtest.py` klip semakan saat 8-38.

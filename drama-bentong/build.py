@@ -5,6 +5,7 @@ import json, os, sys, subprocess, math, glob
 from functools import lru_cache
 from multiprocessing import Pool
 import numpy as np
+import visemes
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
 
 W, H, FPS, DUR, SR = 1920, 1080, 30, 180, 48000
@@ -44,7 +45,15 @@ def envelope(line):
 
 ENV = [envelope(l) for l in LINES]
 
+VIS = {i: visemes.track(l, e) for i, (l, e) in enumerate(zip(LINES, ENV))
+       if l["who"] in ("HAKIM", "RAZAK") and e is not None}
+
 def mouth_at(who, t):
+    if who in ("HAKIM", "RAZAK"):
+        for i, l in enumerate(LINES):
+            if l["who"] == who and l["t"] <= t < l["t"] + l["dur"] and i in VIS:
+                return VIS[i][min(int((t - l["t"]) * FPS), len(VIS[i]) - 1)]
+        return visemes.Mouth(0)
     for l, e in zip(LINES, ENV):
         if l["who"] == who and l["t"] <= t < l["t"] + l["dur"] and e is not None:
             return float(e[min(int((t - l["t"]) * FPS), len(e) - 1)])

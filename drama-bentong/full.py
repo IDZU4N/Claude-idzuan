@@ -13,7 +13,9 @@ preview.END = 1e9                      # pembukaan 28 s: tiada fade keluar
 BASE_SHOT = build.render_shot
 WHO = {"hakim": "HAKIM", "ana": "ANA", "razak": "RAZAK", "perawat": "PERAWAT", "pembantu": "PEMBANTU"}
 
-def talk(who, t): return round(build.mouth_at(WHO[who], t) * 6) / 6
+def talk(who, t):
+    v = build.mouth_at(WHO[who], t)
+    return v if isinstance(v, rig.Mouth) else round(v * 6) / 6
 def blink(t, who): return (t + {"hakim": 0, "ana": 1.3, "razak": 2.1, "perawat": .7, "pembantu": 2.8}[who]) % 3.6 < 0.14
 def speaking(t): return next((l["who"] for l in build.LINES if l["t"] - .2 <= t < l["t"] + l["dur"]), None)
 
