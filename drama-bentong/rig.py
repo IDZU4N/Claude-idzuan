@@ -106,10 +106,10 @@ def parts(name):
     base = Image.new("RGBA", (W, H)); base.paste(im, (PAD, PAD))
     alpha = np.array(base.getchannel("A").filter(ImageFilter.MinFilter(5)))
     c = np.array(base).astype(int)            # buang cebisan latar biru muda di celah lengan/kaki
-    alpha[(c[..., 2] > 225) & (c[..., 1] > 215) & (c[..., 2] - c[..., 0] > 9) & (c[..., 0] > 180)
-          & (np.arange(H)[:, None] > PAD + r["neck"][1])] = 0
     if not r.get("clean", True):              # pakaian biru/putih: jangan kikis mengikut warna
         alpha_keep = alpha.copy()
+    alpha[(c[..., 2] > 225) & (c[..., 1] > 215) & (c[..., 2] - c[..., 0] > 9) & (c[..., 0] > 180)
+          & (np.arange(H)[:, None] > PAD + r["neck"][1])] = 0
     # semua cebisan latar biru pucat di bawah leher (baju/seluar tiada warna ini; butang putih neutral)
     pale = (c[..., :3].min(2) > 112) & (c[..., 2] - c[..., 0] >= 6) & (np.arange(H)[:, None] > PAD + r["neck"][1])
     alpha[pale] = 0
