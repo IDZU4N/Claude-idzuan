@@ -3,7 +3,7 @@
 FACES = {
  "hakim":    {"mouth": (343, 440, 48), "curve": 16},
  "ana":      {"mouth": (503, 389, 46), "curve": 9},
- "razak":    {"mouth": (421, 524, 55), "curve": 5},
+ "razak":    {"mouth": (403, 527, 50), "curve": 7},
  "perawat":  {"mouth": (473, 485, 56), "curve": 6},
  "pembantu": {"mouth": (484, 458, 45), "curve": 24},
 }

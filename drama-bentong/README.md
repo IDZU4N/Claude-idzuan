@@ -7,6 +7,8 @@ Aset, dialog (`project.json`), audio dan video tidak disimpan dalam git.
 3. `python3 build.py`   – render 180 s, 1920x1080, 30 fps ke `output/`
    `python3 build.py --stills 10,45` – pratonton bingkai ke `work/stills.png`
 
+`python3 preview.py` – preview animasi rig (rig.py) 28 s pertama; `build.py` ialah versi lama tanpa rig.
+
 Edit: dialog, masa, suara dan teks kad dalam `project.json`; syot, kamera dan kedudukan mulut
 dalam `shots.py`; muzik dan bunyi dalam `audio.py` (`SONG_START`).
 Keperluan: Python (numpy, Pillow, requests), ffmpeg, fon Inter.
